@@ -73,7 +73,7 @@ h3{font-size:1.25rem}
 /* hero */
 .hero{position:relative;color:#fff;background:var(--navy);min-height:min(78vh,640px);display:flex;align-items:flex-end;overflow:hidden}
 .hero-slides,.hero-slide{position:absolute;inset:0}
-.hero-slide{background:center 30%/cover no-repeat;opacity:0;animation:fade 30s infinite}
+.hero-slide{background:center 20%/cover no-repeat;opacity:0;animation:fade 30s infinite}
 .hero-slide:nth-child(1){animation-delay:-1.2s}.hero-slide:nth-child(2){animation-delay:4.8s}.hero-slide:nth-child(3){animation-delay:10.8s}.hero-slide:nth-child(4){animation-delay:16.8s}.hero-slide:nth-child(5){animation-delay:22.8s}
 @keyframes fade{0%{opacity:0}4%,20%{opacity:1}24%,100%{opacity:0}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,32,46,.15) 0%,rgba(20,32,46,.35) 45%,rgba(20,32,46,.88) 100%)}
