@@ -238,6 +238,7 @@ def nav_for(url):
 
 def write(url, template, lastmod=None, **ctx):
     ctx.setdefault("title", "")
+    ctx.setdefault("eyebrow", site["tagline"])
     out = env.get_template(template).render(url=url, nav=nav_for(url), **ctx)
     out = re.sub(r"\n\s*\n+", "\n", out)
     path = SITE / ("404.html" if url == "/404" else url.strip("/") + "/index.html")
@@ -278,7 +279,7 @@ for p in posts:
     write(p["url"], "post.html", lastmod=p["date"], title=p["title"], post=p, body=p["body"],
           description=p["excerpt"], og_image=p["thumb"], crumbs=crumbs,
           lead="Posted " + p["date_label"], back={"label": back[0], "url": back[1]},
-          latest=[x for x in news_only if x is not p][:5], body_class="t-post")
+          latest=[x for x in news_only if x is not p][:5], body_class="t-post", eyebrow=p["category_label"])
 
 # ---------------------------------------------------------------- content pages
 

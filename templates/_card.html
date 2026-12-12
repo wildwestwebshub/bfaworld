@@ -1,4 +1,4 @@
 <a class="card post-card" href="{{ p.url }}">
-  {% if p.thumb %}<img src="{{ p.thumb }}" alt="" loading="lazy">{% else %}<div class="card-ph"><img src="/images/2023/01/bfalogo_turquoise.png" alt="" loading="lazy"></div>{% endif %}
+  {% if p.thumb %}<img src="{{ p.thumb }}" alt="" loading="lazy">{% else %}<div class="card-ph"><img src="/assets/img/bfa-emblem-gold.png" alt="" loading="lazy"></div>{% endif %}
   <div class="card-body"><span class="tag tag-{{ p.category }}">{{ p.category_label }}</span><h3>{{ p.title }}</h3><time datetime="{{ p.date }}">{{ p.date_label }}</time></div>
 </a>
