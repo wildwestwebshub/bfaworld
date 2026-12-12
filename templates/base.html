@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title and not is_home %}{{ title }} | {% endif %}{{ site.name }}{% if is_home %} | {{ site.tagline }}{% endif %}</title>
+<meta name="description" content="{{ description or site.description }}">
+<link rel="canonical" href="{{ site.base_url }}{{ url }}">
+<meta property="og:title" content="{{ title or site.name }}">
+<meta property="og:description" content="{{ description or site.description }}">
+<meta property="og:image" content="{{ site.base_url }}{{ og_image or site.hero_images[0] }}">
+<meta property="og:type" content="{{ 'article' if post else 'website' }}">
+<link rel="icon" href="/images/2023/01/bfalogo_turquoise.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v={{ build_id }}">
+</head>
+<body class="{{ body_class or '' }}">
+<a class="skip" href="#main">Skip to content</a>
+<!-- ===== SITE HEADER (same on every page) ===== -->
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <span class="topbar-event"><strong>{{ site.wc.edition }} BFA World Championship</strong> · {{ site.wc.dates }} · {{ site.wc.venue }}, {{ site.wc.city }}</span>
+    <span class="topbar-links">
+      <a href="tel:{{ site.contact.office|tel }}">{{ site.contact.office }}</a>
+      <a href="mailto:{{ site.contact.email }}">Email the office</a>
+      <a href="{{ site.social.facebook }}" aria-label="Facebook" class="ico">{{ icon('facebook') }}</a>
+      <a href="{{ site.social.instagram }}" aria-label="Instagram" class="ico">{{ icon('instagram') }}</a>
+    </span>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="/"><img src="{{ site.logo }}" alt="Barrel Futurities of America" width="220" height="80"></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span><b>Menu</b></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+      {% for item in nav %}
+        <li class="{{ 'has-sub' if item.children }}{{ ' active' if item.active }}">
+          <a href="{{ item.url }}"{% if item.children %} aria-haspopup="true"{% endif %}>{{ item.label }}</a>
+          {% if item.children %}<button class="sub-toggle" aria-label="Show {{ item.label }} links" aria-expanded="false"></button>
+          <ul class="sub">{% for c in item.children %}<li><a href="{{ c.url }}">{{ c.label }}</a></li>{% endfor %}</ul>{% endif %}
+        </li>
+      {% endfor %}
+      </ul>
+      <a class="btn btn-cta" href="/forms/">Enter &amp; Forms</a>
+    </nav>
+  </div>
+</header>
+<!-- ===== END SITE HEADER ===== -->
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<!-- ===== SITE FOOTER (same on every page) ===== -->
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <img class="footer-logo" src="{{ site.logo }}" alt="Barrel Futurities of America" width="200" height="73" loading="lazy">
+      <p class="footer-tag">{{ site.tagline }}. Setting the standard for barrel futurities since {{ site.founded }}.</p>
+      <p class="social"><a href="{{ site.social.facebook }}">{{ icon('facebook') }} Facebook</a> <a href="{{ site.social.instagram }}">{{ icon('instagram') }} Instagram</a></p>
+    </div>
+    <div>
+      <h2>Contact the BFA office</h2>
+      <p><strong>{{ site.contact.name }}</strong><br>{{ site.contact.address|join('<br>')|safe }}</p>
+      <p>Office: <a href="tel:{{ site.contact.office|tel }}">{{ site.contact.office }}</a><br>Cell: <a href="tel:{{ site.contact.cell|tel }}">{{ site.contact.cell }}</a><br><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>
+    </div>
+    <div>
+      <h2>Quick links</h2>
+      <ul class="quick">
+      {% for l in quick_links %}<li><a href="{{ l.url }}">{{ l.label }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h2>Sponsorships</h2>
+      <p>Interested in supporting the BFA? Contact {{ site.sponsorship.name }}.</p>
+      <p><a href="tel:{{ site.sponsorship.phone|tel }}">{{ site.sponsorship.phone }}</a><br><a href="mailto:{{ site.sponsorship.email }}">{{ site.sponsorship.email }}</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">© {{ year }} Barrel Futurities of America. All rights reserved.</div>
+</footer>
+<!-- ===== END SITE FOOTER ===== -->
+<div class="lightbox" hidden><button class="lb-close" aria-label="Close">×</button><button class="lb-prev" aria-label="Previous">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="lb-next" aria-label="Next">›</button></div>
+<script src="/assets/site.js?v={{ build_id }}" defer></script>
+</body>
+</html>

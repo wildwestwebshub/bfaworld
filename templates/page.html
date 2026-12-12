@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block main %}
+{% include "_pagehead.html" %}
+<div class="wrap content-wrap{{ ' with-aside' if aside }}">
+  <article class="prose">{{ body|safe }}</article>
+  {% if aside %}<aside class="aside">{{ aside|safe }}</aside>{% endif %}
+</div>
+{% endblock %}

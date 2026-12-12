@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block main %}
+{% include "_pagehead.html" %}
+<div class="wrap section">
+  {% for g in groups %}<section class="gallery-group">{% if g.title %}<h2>{{ g.title|title_case }}</h2>{% endif %}
+    <div class="gallery">{% for ph in g.photos %}<figure><a href="{{ ph.src }}" data-lightbox data-caption="{{ ph.caption or '' }}"><img src="{{ ph.src }}" alt="{{ ph.caption or (g.title ~ ' photo') }}" loading="lazy"></a>{% if ph.caption %}<figcaption>{{ ph.caption }}</figcaption>{% endif %}</figure>{% endfor %}</div>
+  </section>{% endfor %}
+  <p class="back"><a href="/results-archives/">← All results and galleries</a></p>
+</div>
+{% endblock %}

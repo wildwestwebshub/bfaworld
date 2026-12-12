@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block main %}
+{% include "_pagehead.html" %}
+<div class="wrap section">
+  <div class="card standings-cta"><div><h2>Standings and approved-event results</h2><p>Current standings, horse records and approved-event results archives are on the BFA Standings page.</p></div><a class="btn btn-cta" href="/standings/">Open standings</a></div>
+  <h2>BFA World Championship results</h2>
+  <div class="year-grid">{% for r in results %}
+    <div class="card year-card"><span class="year">{{ r.year }}</span><h3>{{ r.title }}</h3>{% if r.dates %}<p class="small">{{ r.dates }}</p>{% endif %}
+      <p>{% if r.sections %}<a class="btn" href="{{ r.url }}">Complete results</a>{% endif %}{% for f in r.files or [] %} <a class="btn btn-outline" href="{{ f.url }}">{{ f.label }}</a>{% endfor %}{% if r.gallery %} <a class="btn btn-outline" href="{{ r.gallery }}">Winner's gallery</a>{% endif %}</p>
+    </div>{% endfor %}
+    {% for g in extra_galleries %}<div class="card year-card"><span class="year">{{ g.year }}</span><h3>{{ g.year }} BFA World Championship</h3><p><a class="btn btn-outline" href="{{ g.url }}">Winner's gallery</a></p></div>{% endfor %}
+  </div>
+</div>
+{% endblock %}

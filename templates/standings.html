@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block main %}
+{% include "_pagehead.html" %}
+<div class="wrap section">
+  <nav class="jump"><a href="{{ site.standings_url }}">Current standings</a><a href="{{ site.standings_url }}/#horses">Horses</a><a href="{{ site.standings_url }}/#archives">Results archive</a><a href="{{ site.standings_url }}" class="ext">Open full screen ↗</a></nav>
+  <div class="embed-frame"><iframe src="{{ site.standings_url }}" title="BFA Standings" loading="lazy"></iframe></div>
+</div>
+{% endblock %}

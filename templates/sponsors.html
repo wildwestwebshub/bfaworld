@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block main %}
+{% include "_pagehead.html" %}
+<div class="wrap section">
+  <p class="lead-in">Thank you to all the sponsors who make the BFA World Championship successful! Click a logo to visit each sponsor's website, and be sure to tell them the BFA sent you.</p>
+  <div class="sponsor-grid">{% for s in sponsors %}
+    <{{ 'a' if s.url else 'div' }} class="card sponsor{{ ' is-title' if s.title }}"{% if s.url %} href="{{ s.url }}"{% endif %}>
+      <span class="sponsor-logo">{% if s.logo %}<img src="{{ s.logo }}" alt="{{ s.name }} logo" loading="lazy">{% else %}<span class="logo-name">{{ s.name }}</span>{% endif %}</span>
+      <strong>{{ s.name }}</strong>{% if s.role %}<span>{{ s.role }}</span>{% endif %}
+    </{{ 'a' if s.url else 'div' }}>{% endfor %}
+  </div>
+  <div class="card cta-card"><h2>Become a BFA sponsor</h2><p>Sponsorship levels are available for the BFA World Championship. Contact {{ site.sponsorship.name }} at <a href="tel:{{ site.sponsorship.phone|tel }}">{{ site.sponsorship.phone }}</a> or <a href="mailto:{{ site.sponsorship.email }}">{{ site.sponsorship.email }}</a>.</p></div>
+</div>
+{% endblock %}

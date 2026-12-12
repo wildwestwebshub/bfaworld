@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="hero">
+  <div class="hero-slides" aria-hidden="true">{% for img in site.hero_images %}<div class="hero-slide" style="background-image:url('{{ img }}')"></div>{% endfor %}</div>
+  <div class="wrap hero-in">
+    <p class="eyebrow">{{ site.tagline }}</p>
+    <h1>{{ site.wc.year }} BFA World Championship</h1>
+    <p class="hero-meta"><span>{{ site.wc.edition }} Anniversary</span><span>{{ site.wc.dates }}</span><span>{{ site.wc.venue }}, {{ site.wc.city }}</span></p>
+    <div class="hero-actions">
+      <a class="btn btn-cta" href="/2026-bfawc-results/">2026 Results</a>
+      <a class="btn btn-light" href="/standings/">Standings</a>
+      <a class="btn btn-ghost" href="/news/bfa-2026-draw/">Draws</a>
+    </div>
+  </div>
+</section>
+
+<section class="tiles wrap" aria-label="Popular">
+  {% for t in tiles %}<a class="tile" href="{{ t.url }}">{{ icon(t.icon) }}<strong>{{ t.label }}</strong><span>{{ t.text }}</span></a>{% endfor %}
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">About the BFA</p>
+      <h2>Unifying the barrel futurity industry since {{ site.founded }}</h2>
+      <p>Barrel Futurities of America (BFA) was established in {{ site.founded }} to unify the barrel futurity industry. The BFA sets the guidelines that producers and contestants follow, so every BFA-approved event runs under the same standards.</p>
+      <p>We hope you plan to attend the {{ site.wc.edition }} BFA World Championship at the {{ site.wc.venue }} in {{ site.wc.city }}, {{ site.wc.dates }}. The XN Ranch Junior Race and Adequan Open 4D are held {{ site.wc.opens_dates }}.</p>
+      <p><a class="btn" href="/about-us/">About the BFA</a> <a class="btn btn-outline" href="/bfa-world-finals/">World Championship info</a></p>
+    </div>
+    <div class="card info-card">
+      <h3>2026 BFA World Championship</h3>
+      <dl>
+        <dt>Futurities</dt><dd>{{ site.wc.dates }}</dd>
+        <dt>Open 4D &amp; Junior races</dt><dd>{{ site.wc.opens_dates }}</dd>
+        <dt>Where</dt><dd>{{ site.wc.venue }}, {{ site.wc.city }}</dd>
+        <dt>Entry deadline</dt><dd>{{ site.wc.entry_deadline }} (Open 4D and Junior, to avoid a late fee)</dd>
+      </dl>
+      <p class="small">Official photographer: <a href="{{ site.apps.photographer }}">Dusty Saddles Photography</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head"><h2>Latest news</h2><a href="/news/">All news →</a></div>
+  <div class="cards">{% for p in latest %}{% include "_card.html" %}{% endfor %}</div>
+</section>
+
+{% if upcoming %}
+<section class="band band-sand">
+  <div class="wrap section">
+    <div class="section-head"><h2>Upcoming BFA-approved events</h2><a href="/shows/">All shows →</a></div>
+    <div class="cards">{% for p in upcoming %}{% include "_card.html" %}{% endfor %}</div>
+    <p class="small">Producers: co-sanctioning with the BFA lets your contestants earn year-end award points. <a href="/shows/#get-approved">Get your event approved</a>.</p>
+  </div>
+</section>
+{% endif %}
+
+<section class="wrap section">
+  <div class="feature-row">
+    <a class="feature" href="{{ site.apps.webcast }}"><strong>Watch the webcast</strong><span>Live and replay coverage of the BFA World Championship on Rumble.</span></a>
+    <a class="feature" href="{{ site.apps.qdata }}"><strong>QData leaderboards</strong><span>Track the top 50 barrel racing money earners each week: all-time and yearly, plus sires, dams, owners and breeders.</span></a>
+    <a class="feature" href="{{ site.apps.membership }}"><strong>2026 membership</strong><span>Owners and riders must both be members to compete in the BFA World Championship futurities.</span></a>
+  </div>
+</section>
+
+<section class="band sponsors-band">
+  <div class="wrap section">
+    <div class="section-head"><h2>Title sponsors</h2><a href="/bfa-sponsors/">All sponsors →</a></div>
+    <p>Thank you to the sponsors who make the BFA World Championship a success. Click a logo to visit their website, and be sure to tell them the BFA sent you!</p>
+    <ul class="logo-grid">{% for s in title_sponsors %}<li>{% if s.url %}<a href="{{ s.url }}" title="{{ s.name }}">{% endif %}{% if s.logo %}<img src="{{ s.logo }}" alt="{{ s.name }}" loading="lazy">{% else %}<span class="logo-name">{{ s.name }}</span>{% endif %}{% if s.url %}</a>{% endif %}</li>{% endfor %}</ul>
+    <p class="small">Sponsorship levels are available. Contact <a href="mailto:{{ site.sponsorship.email }}">{{ site.sponsorship.name }}</a>.</p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,42 @@
+# One-time copy of photos and PDFs from the old WordPress site into site/images and site/documents.
+# Run it from the Actions tab ("Copy photos and PDFs from bfaworld.com" -> Run workflow).
+# It only adds files that are missing, so it is safe to run again.
+name: Copy photos and PDFs from bfaworld.com
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download files listed in data/assets-list.csv
+        run: |
+          set -u
+          : > missing.txt
+          tail -n +2 data/assets-list.csv | while IFS=, read -r type url path; do
+            dest="site${path}"
+            [ -s "$dest" ] && continue
+            mkdir -p "$(dirname "$dest")"
+            ok=""
+            base="${url%.*}"; ext="${url##*.}"
+            for try in "$url" "${base}-scaled.${ext}" "${base}-1.${ext}"; do
+              if curl -fsSL --retry 2 -A "Mozilla/5.0 (site migration)" -o "$dest" "$try"; then ok=1; break; fi
+            done
+            [ -z "$ok" ] && { rm -f "$dest"; echo "$url" >> missing.txt; }
+            sleep 0.3
+          done
+          echo "Missing: $(wc -l < missing.txt)"; cat missing.txt
+          mv missing.txt data/assets-missing.txt
+      - name: Shrink very large photos (Cloudflare limit is 25 MB per file)
+        run: |
+          sudo apt-get -qq install -y imagemagick >/dev/null
+          find site/images -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \) -size +1500k \
+            -exec mogrify -resize '2000x2000>' -quality 84 {} \;
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add site/images site/documents data/assets-missing.txt
+          git commit -m "Copy photos and PDFs from bfaworld.com" || echo "Nothing new"
+          git push

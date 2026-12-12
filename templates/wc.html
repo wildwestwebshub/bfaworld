@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block main %}
+{% include "_pagehead.html" %}
+<div class="wrap section">
+  <div class="wc-facts">
+    <div><span>Futurities</span><strong>{{ site.wc.dates }}</strong></div>
+    <div><span>Open 4D &amp; Junior races</span><strong>{{ site.wc.opens_dates }}</strong></div>
+    <div><span>Venue</span><strong>{{ site.wc.venue }}, {{ site.wc.city }}</strong></div>
+    <div><span>Entry deadline</span><strong>{{ site.wc.entry_deadline }}</strong></div>
+  </div>
+  <div class="tiles tiles-wc">{% for t in wc_tiles %}<a class="tile" href="{{ t.url }}">{{ icon(t.icon) }}<strong>{{ t.label }}</strong><span>{{ t.text }}</span></a>{% endfor %}</div>
+  <div class="split">
+    <section class="prose">
+      <h2>Races and entries</h2>
+      <h3>Adequan Open 4D Barrel Race</h3>
+      <p>Enter online through <a href="{{ site.apps.open4d_online }}">NextGen Rodeo</a> or mail in the <a href="/documents/2026/06/BFA_2026_4D_Entry_Form.pdf">Open 4D entry form (PDF)</a>. Enter by 10/20/2026 to avoid a late fee.</p>
+      <h3>XN Ranch Junior Barrel Race</h3>
+      <p>Enter online through <a href="{{ site.apps.open4d_online }}">NextGen Rodeo</a> or mail in the <a href="/documents/2026/06/BFA-2026-Jr-Entry-form.pdf">Junior entry form (PDF)</a>. Enter by 10/20/2026 to avoid a late fee.</p>
+      <h3>Side-pots</h3>
+      <p>Add side-pots to a 4 Year Old Futurity, 5 Year Old Futurity, Juvenile or Derby entry with the <a href="{{ site.apps.sidepots }}">online side-pot form</a>.</p>
+      <h3>Membership</h3>
+      <p>Owners and riders must be BFA members to compete in the futurities. <a href="{{ site.apps.membership }}">Join online</a> or print the <a href="/documents/2026/01/BFA-Membership-Application-2026.pdf">2026 membership application (PDF)</a>.</p>
+    </section>
+    <aside>
+      <a class="app-promo" href="{{ site.apps.bfa_app }}"><img src="/images/2024/05/bfaApp.jpg" alt="Get the BFA App" loading="lazy"></a>
+      <a class="flyer" href="/images/2026/06/Screen-Shot-2026-06-22-at-3.39.00-PM.png" data-lightbox data-caption="2026 BFA World Championship"><img src="/images/2026/06/Screen-Shot-2026-06-22-at-3.39.00-PM.png" alt="2026 BFA World Championship flyer" loading="lazy"></a>
+    </aside>
+  </div>
+  <section class="section" id="webcast"><h2>Webcast</h2><div class="video"><iframe src="{{ site.apps.webcast }}" title="BFA World Championship webcast" allowfullscreen loading="lazy"></iframe></div></section>
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+<header class="page-head{{ ' has-hero' if hero }}"{% if hero %} style="--hero:url('{{ hero }}')"{% endif %}>
+  <div class="wrap">
+    {% if crumbs %}<nav class="crumbs" aria-label="Breadcrumb">{% for c in crumbs %}<a href="{{ c.url }}">{{ c.label }}</a> / {% endfor %}</nav>{% endif %}
+    <h1>{{ title }}</h1>
+    {% if lead %}<p class="lead">{{ lead|safe }}</p>{% endif %}
+  </div>
+</header>

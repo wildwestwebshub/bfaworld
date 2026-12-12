@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block main %}
+{% include "_pagehead.html" %}
+<div class="wrap section">
+  <div class="people">{% for o in officers %}
+    <div class="card person"><span class="role">{{ o.role }}</span><h2>{{ o.name }}</h2>{% if o.city %}<p class="city">{{ o.city }}</p>{% endif %}
+      {% if o.address %}<p class="small">{{ o.address }}</p>{% endif %}
+      <p>{% for ph in o.phones %}<a href="tel:{{ ph.num|tel }}">{{ ph.num }}</a>{% if ph.label %} <small>({{ ph.label }})</small>{% endif %}<br>{% endfor %}
+      {% for e in o.email %}<a href="mailto:{{ e }}">{{ e }}</a><br>{% endfor %}</p>
+    </div>{% endfor %}
+  </div>
+</div>
+{% endblock %}

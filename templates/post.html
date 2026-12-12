@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block main %}
+{% include "_pagehead.html" %}
+<div class="wrap content-wrap with-aside">
+  <article class="prose">
+    {{ body|safe }}
+    {% if post.images %}<div class="post-images gallery">{% for i in post.images %}<a href="{{ i }}" data-lightbox><img src="{{ i }}" alt="{{ post.title }}" loading="lazy"></a>{% endfor %}</div>{% endif %}
+    <p class="back"><a href="{{ back.url }}">← {{ back.label }}</a></p>
+  </article>
+  <aside class="aside">
+    <div class="card"><h3>Recent news</h3><ul class="plain">{% for p in latest %}<li><a href="{{ p.url }}">{{ p.title }}</a><br><small>{{ p.date_label }}</small></li>{% endfor %}</ul></div>
+    {% include "_contact_card.html" %}
+  </aside>
+</div>
+{% endblock %}

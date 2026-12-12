@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block main %}
+{% include "_pagehead.html" %}
+<div class="wrap section">
+  <div class="filters" role="group" aria-label="Filter">
+    <input type="search" class="search" placeholder="Search news and events" aria-label="Search news and events">
+    <button class="chip is-on" data-filter="all">All</button>{% for k,v in categories.items() %}<button class="chip" data-filter="{{ k }}">{{ v }}</button>{% endfor %}
+  </div>
+  {% for year, items in by_year %}
+  <section class="year-group"><h2>{{ year }}</h2>
+    <ul class="post-list">{% for p in items %}<li data-cat="{{ p.category }}" data-text="{{ (p.title ~ ' ' ~ p.excerpt)|lower }}"><a href="{{ p.url }}"><span class="tag tag-{{ p.category }}">{{ p.category_label }}</span><strong>{{ p.title }}</strong><time datetime="{{ p.date }}">{{ p.date_label }}</time></a></li>{% endfor %}</ul>
+  </section>
+  {% endfor %}
+  <p class="empty" hidden>No posts match your search.</p>
+</div>
+{% endblock %}
