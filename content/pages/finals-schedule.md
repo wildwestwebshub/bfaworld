@@ -1,5 +1,5 @@
 ---
-title: Finals Schedule
+title: 2026 Finals Schedule
 url: /finals-schedule/
 description: Schedule for the 41st BFA World Championship, November 16–21, 2026, Lazy E Arena.
 ---

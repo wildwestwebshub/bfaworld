@@ -5,7 +5,7 @@
   {% if r.note %}<div class="notice">{{ r.note }}</div>{% endif %}
   {% if r.sections|length > 4 %}<nav class="jump">{% for s in r.sections %}<a href="#{{ s.title|slug }}">{{ s.title|title_case }}</a>{% endfor %}</nav>{% endif %}
   <div class="results-grid">{% for s in r.sections %}
-    <section class="card result-block" id="{{ s.title|slug }}"><h2>{{ s.title|title_case }}</h2>
+    <section class="card result-block" id="{{ s.title|slug }}"><h2><span>{{ s.title|title_case }}</span></h2>
       <ul class="doc-list">{% for l in s.links %}<li><a href="{{ l.url }}">{{ l.label }}</a></li>{% endfor %}</ul>
     </section>{% endfor %}
   </div>

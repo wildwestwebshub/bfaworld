@@ -42,3 +42,13 @@ hero_images:
   - /images/2026/11/wc/hi-rollin-roulette-kassie-mowry-11-19-2026-bd-0249.jpg
   - /images/2026/11/wc/wild-streak-n-vegas-brynn-hinton-11-21-2026-gd-0043.jpg
   - /images/2026/11/wc/vq-nadinolena-jeff-varner-11-21-2026-gd-0047.jpg
+# Next World Championships (from the official 2027 flyer, Dec 2026)
+next_wc:
+  year: 2027
+  title: 2027 BFA World Championships
+  dates: November 13–20, 2027
+  venue: Lazy E Arena
+  city: Guthrie, OK
+  paid_out: Over $1.5 million paid out in 2026
+  nominations: 4 & 5 Year Old Futurity nominations due January 15, 2027
+  flyer: /images/2026/12/bfa-2027-world-championships.jpg

@@ -284,6 +284,7 @@ for p in posts:
 # ---------------------------------------------------------------- content pages
 
 approval_md = (ROOT / "content/pages/_show-approval.md").read_text()
+added_money_html = markdown.markdown((ROOT / "content/pages/_added-money-2026.md").read_text(), extensions=MD_EXT)
 for f in sorted((ROOT / "content/pages").glob("*.md")):
     if f.name.startswith("_"):
         continue
@@ -291,7 +292,8 @@ for f in sorted((ROOT / "content/pages").glob("*.md")):
     tpl = meta.get("template", "page") + ".html"
     write(meta["url"], tpl, title=meta["title"], description=meta.get("description"), hero=meta.get("hero"),
           og_image=meta.get("hero"), lead=meta.get("lead"), body=md(body),
-          crumbs=[{"label": "Home", "url": "/"}], body_class="t-" + meta.get("template", "page"))
+          crumbs=[{"label": "Home", "url": "/"}], body_class="t-" + meta.get("template", "page"),
+          added_money=added_money_html)
 
 # ---------------------------------------------------------------- home, news, shows
 

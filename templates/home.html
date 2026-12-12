@@ -4,13 +4,14 @@
   <div class="hero-slides" aria-hidden="true">{% for img in site.hero_images %}<div class="hero-slide" style="background-image:url('{{ img }}')"></div>{% endfor %}</div>
   <img class="hero-emblem" src="/assets/img/bfa-emblem-gold.png" alt="" width="530" height="325">
   <div class="wrap hero-in">
-    <p class="eyebrow">{{ site.tagline }}</p>
-    <h1>{{ site.wc.year }} BFA World Championship</h1>
-    <p class="hero-meta"><span>{{ site.wc.edition }} Anniversary</span><span>{{ site.wc.dates }}</span><span>{{ site.wc.venue }}, {{ site.wc.city }}</span></p>
+    <p class="eyebrow">World Championships</p>
+    <h1><span class="chrome">{{ site.next_wc.year }}</span> <span class="ice">BFA World Championships</span></h1>
+    <p class="hero-meta"><span>{{ site.next_wc.dates }}</span><span>{{ site.next_wc.venue }} · {{ site.next_wc.city }}</span></p>
+    <p class="hero-badge"><strong>Over $1.5 million</strong> paid out in 2026 · <strong>4 &amp; 5 Year Old Futurity nominations</strong> due January 15, 2027</p>
     <div class="hero-actions">
-      <a class="btn btn-cta" href="/2026-bfawc-results/">2026 Results</a>
-      <a class="btn btn-light" href="/standings/">Standings</a>
-      <a class="btn btn-ghost" href="/news/bfa-2026-draw/">Draws</a>
+      <a class="btn btn-cta" href="{{ site.apps.bfa_app }}">Download the BFA App</a>
+      <a class="btn btn-light" href="/2026-bfawc-results/">2026 Results</a>
+      <a class="btn btn-ghost" href="/standings/">Standings</a>
     </div>
   </div>
 </section>
@@ -25,18 +26,11 @@
       <p class="eyebrow">Since {{ site.founded }}</p>
       <h2>Unifying the barrel futurity industry since {{ site.founded }}</h2>
       <p>Barrel Futurities of America (BFA) was established in {{ site.founded }} to unify the barrel futurity industry. The BFA sets the guidelines that producers and contestants follow, so every BFA-approved event runs under the same standards.</p>
-      <p>We hope you plan to attend the {{ site.wc.edition }} BFA World Championship at the {{ site.wc.venue }} in {{ site.wc.city }}, {{ site.wc.dates }}. The XN Ranch Junior Race and Adequan Open 4D are held {{ site.wc.opens_dates }}.</p>
-      <p><a class="btn" href="/about-us/">About the BFA</a> <a class="btn btn-outline" href="/bfa-world-finals/">World Championship info</a></p>
-    </div>
-    <div class="card info-card">
-      <h3>2026 BFA World Championship</h3>
-      <dl>
-        <dt>Futurities</dt><dd>{{ site.wc.dates }}</dd>
-        <dt>Open 4D &amp; Junior races</dt><dd>{{ site.wc.opens_dates }}</dd>
-        <dt>Where</dt><dd>{{ site.wc.venue }}, {{ site.wc.city }}</dd>
-        <dt>Entry deadline</dt><dd>{{ site.wc.entry_deadline }} (Open 4D and Junior, to avoid a late fee)</dd>
-      </dl>
+      <p>Join us for the {{ site.next_wc.title }}, {{ site.next_wc.dates }}, at the {{ site.next_wc.venue }} in {{ site.next_wc.city }}. Over $1.5 million was paid out in 2026. 4 &amp; 5 Year Old Futurity nominations are due January 15, 2027, and entry forms will be available here and in the BFA App.</p>
       <p class="small">Official photographer: <a href="{{ site.apps.photographer }}">Dusty Saddles Photography</a></p>
+      <p><a class="btn" href="/about-us/">About the BFA</a> <a class="btn btn-outline" href="/history/">BFA History</a> <a class="btn btn-outline" href="/bfa-world-finals/">World Championship info</a></p>
+    </div>
+    <a class="flyer-card" href="{{ site.next_wc.flyer }}" data-lightbox data-caption="{{ site.next_wc.title }}, {{ site.next_wc.dates }}"><img src="{{ site.next_wc.flyer }}" alt="{{ site.next_wc.title }}: {{ site.next_wc.dates }} at the {{ site.next_wc.venue }}, {{ site.next_wc.city }}. Over $1.5 million paid out in 2026. 4 and 5 Year Old Futurity nominations due January 15, 2027." loading="lazy"></a>
     </div>
   </div>
 </section>

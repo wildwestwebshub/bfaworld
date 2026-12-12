@@ -4,6 +4,8 @@ url: /forms/
 description: Online entries, print-and-mail forms, side-pots and membership for the BFA World Championship.
 ---
 
+<div class="notice"><strong>2027 BFA World Championships: November 13–20, 2027, Lazy E Arena, Guthrie, OK.</strong> 4 &amp; 5 Year Old Futurity nominations are due January 15, 2027. Entry forms will be available here and in the BFA App.</div>
+
 ## Enter online
 
 <div class="card-grid">

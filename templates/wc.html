@@ -1,7 +1,21 @@
 {% extends "base.html" %}
 {% block main %}
 {% include "_pagehead.html" %}
+<section class="next-wc band-cosmic">
+  <div class="wrap next-wc-in">
+    <a class="next-flyer" href="{{ site.next_wc.flyer }}" data-lightbox data-caption="{{ site.next_wc.title }}"><img src="{{ site.next_wc.flyer }}" alt="{{ site.next_wc.title }} flyer" loading="lazy"></a>
+    <div>
+      <p class="eyebrow">Coming next</p>
+      <h2 class="chrome-h">{{ site.next_wc.title }}</h2>
+      <p class="next-dates">{{ site.next_wc.dates }}<br><span>At the {{ site.next_wc.venue }} | {{ site.next_wc.city }}</span></p>
+      <p class="money-banner"><small>Over</small> $1.5 Million <span>paid out in 2026</span></p>
+      <p><strong>4 &amp; 5 Year Old Futurity nominations: January 15, 2027.</strong> Entry forms will be available here and in the BFA App.</p>
+      <p><a class="btn btn-cta" href="{{ site.apps.bfa_app }}">Download the BFA App</a> <a class="btn btn-light" href="/forms/">Forms</a></p>
+    </div>
+  </div>
+</section>
 <div class="wrap section">
+  <h2 class="section-title"><span class="eyebrow">41st Anniversary</span>2026 BFA World Championship</h2>
   <div class="wc-facts">
     <div><span>Futurities</span><strong>{{ site.wc.dates }}</strong></div>
     <div><span>Open 4D &amp; Junior races</span><strong>{{ site.wc.opens_dates }}</strong></div>
@@ -23,9 +37,16 @@
     </section>
     <aside>
       <a class="app-promo" href="{{ site.apps.bfa_app }}"><img src="/images/2024/05/bfaApp.jpg" alt="Get the BFA App" loading="lazy"></a>
-      <a class="flyer" href="/images/2026/06/Screen-Shot-2026-06-22-at-3.39.00-PM.png" data-lightbox data-caption="2026 BFA World Championship"><img src="/images/2026/06/Screen-Shot-2026-06-22-at-3.39.00-PM.png" alt="2026 BFA World Championship flyer" loading="lazy"></a>
+      <a class="flyer" href="/images/2026/12/bfa-41st-world-championships.jpg" data-lightbox data-caption="41st BFA World Championships, November 16–21, 2026"><img src="/images/2026/12/bfa-41st-world-championships.jpg" alt="41st BFA World Championships poster, November 16–21, 2026" loading="lazy"></a>
     </aside>
   </div>
+  <section class="section" id="added-money">
+    <h2>2026 added money</h2>
+    <div class="money-wrap">
+      <div class="prose money-prose">{{ added_money|safe }}</div>
+      <a class="flyer" href="/images/2026/12/bfa-2026-added-money.jpg" data-lightbox data-caption="2026 BFA World Championship added money"><img src="/images/2026/12/bfa-2026-added-money.jpg" alt="2026 BFA World Championship added money flyer" loading="lazy"></a>
+    </div>
+  </section>
   <section class="section" id="webcast"><h2>Webcast</h2><div class="video"><iframe src="{{ site.apps.webcast }}" title="BFA World Championship webcast" allowfullscreen loading="lazy"></iframe></div></section>
 </div>
 {% endblock %}
