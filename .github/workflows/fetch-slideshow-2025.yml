@@ -1,0 +1,41 @@
+# One-time copy of the 2025 homepage slideshow photos (photos by Kenneth Springer) from the old WordPress site.
+name: Copy 2025 slideshow photos from bfaworld.com
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/fetch-slideshow-2025.yml]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find and download slideshow images
+        run: |
+          set -u
+          UA="Mozilla/5.0 (site migration)"
+          curl -fsSL -A "$UA" https://bfaworld.com/ -o home.html
+          grep -oE 'https?://(www\.)?bfaworld\.com/wp-content/uploads/2025/0[6-9]/[^"'"'"' )?]+\.(jpe?g|png|webp)' home.html \
+            | sed -E 's/-[0-9]+x[0-9]+(\.[a-z]+)$/\1/' | sort -u > found.txt
+          echo "Found $(wc -l < found.txt) image URLs"; cat found.txt
+          mkdir -p site/images/2025/slideshow
+          : > data/slideshow-2025.txt
+          while read -r url; do
+            f="site/images/2025/slideshow/$(basename "$url")"
+            curl -fsSL --retry 2 -A "$UA" -o "$f" "$url" && echo "$(basename "$url")" >> data/slideshow-2025.txt || rm -f "$f"
+            sleep 0.3
+          done < found.txt
+          grep -c . data/slideshow-2025.txt || true
+      - name: Shrink photos
+        run: |
+          sudo apt-get -qq install -y imagemagick >/dev/null
+          find site/images/2025/slideshow -type f -size +900k -exec mogrify -resize '2000x2000>' -quality 84 {} \;
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add site/images/2025/slideshow data/slideshow-2025.txt
+          git commit -m "Copy 2025 slideshow photos from bfaworld.com" || echo "Nothing new"
+          git push
