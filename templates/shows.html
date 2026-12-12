@@ -4,7 +4,7 @@
 <div class="wrap section">
   <nav class="jump"><a href="#upcoming">Upcoming events</a><a href="#get-approved">Get your event approved</a><a href="#past">Past events</a><a href="/standings/">Standings &amp; results</a></nav>
   <section id="upcoming"><h2>Upcoming approved events</h2>
-    {% if upcoming %}<div class="cards">{% for p in upcoming %}{% include "_card.html" %}{% endfor %}</div>{% else %}<p>New approved events are posted here as they are announced.</p>{% endif %}
+    {% if upcoming %}<div class="event-tabs">{% for p in upcoming %}{% include "_event.html" %}{% endfor %}</div>{% else %}<p>New approved events are posted here as they are announced.</p>{% endif %}
   </section>
   <section id="get-approved" class="card approval prose"><h2>Get your event BFA approved</h2>{{ approval|safe }}</section>
   <section id="past"><h2>Past approved events</h2>

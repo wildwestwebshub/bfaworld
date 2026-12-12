@@ -271,14 +271,17 @@ for f in sorted((ROOT / "content/posts").glob("*.md")):
                       excerpt=plain(body_html), category_label=CAT_LABEL.get(meta.get("category"), "News")))
 posts.sort(key=lambda p: p["date"], reverse=True)
 news_only = [p for p in posts if p["category"] == "news"]
-upcoming = sorted([p for p in posts if p["category"] == "approved-events"], key=lambda p: p["date"])
+today_iso = dt.date.today().isoformat()
+upcoming = sorted([p for p in posts if p["category"] == "approved-events" and str(p.get("event_end") or "9999") >= today_iso],
+                  key=lambda p: str(p.get("event_start") or p["date"]))
 
 for p in posts:
     back = {"news": ("All news", "/news/")}.get(p["category"], ("All shows", "/shows/"))
     crumbs = [{"label": "Home", "url": "/"}, {"label": back[0].replace("All ", "").title(), "url": back[1]}]
     write(p["url"], "post.html", lastmod=p["date"], title=p["title"], post=p, body=p["body"],
           description=p["excerpt"], og_image=p["thumb"], crumbs=crumbs,
-          lead="Posted " + p["date_label"], back={"label": back[0], "url": back[1]},
+          lead=(f'{p["event_month"]} {p["event_days"]}, {p["event_year"]} · {p.get("venue", "") + " · " if p.get("venue") else ""}{p["location"]}'
+                if p.get("event_month") else "Posted " + p["date_label"]), back={"label": back[0], "url": back[1]},
           latest=[x for x in news_only if x is not p][:5], body_class="t-post", eyebrow=p["category_label"])
 
 # ---------------------------------------------------------------- content pages

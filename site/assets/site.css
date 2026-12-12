@@ -455,6 +455,24 @@ h3{font-size:1.25rem}
 .site-footer h2{color:var(--ice)}
 .site-footer a:hover{color:var(--ice)}
 
+
+/* upcoming event tabs (no flyers; flyer shows on the event page) */
+.event-tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.event-tab{display:flex;text-decoration:none;border-radius:8px;overflow:hidden;border:1px solid rgba(121,214,255,.45);background:linear-gradient(180deg,rgba(10,20,50,.92),rgba(3,5,12,.95));box-shadow:0 12px 30px rgba(0,0,0,.35);transition:.18s;color:#d6e6f7}
+.event-tab:hover{transform:translateY(-3px);border-color:var(--ice);box-shadow:0 16px 36px rgba(0,0,0,.45),0 0 22px rgba(28,140,240,.35);color:#fff}
+.ev-date{flex:0 0 104px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 8px;position:relative;isolation:isolate;
+  background:linear-gradient(180deg,#0d3fa8,#06102e);border-right:3px solid var(--gold)}
+.ev-date::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--hex) left/14px 24px}
+.ev-m{font:600 1rem/1 var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-lt)}
+.ev-d{font:700 1.9rem/1.05 var(--head);background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;margin:4px 0;white-space:nowrap}
+.ev-y{font:500 .85rem/1 var(--head);letter-spacing:.14em;color:var(--ice)}
+.ev-body{display:flex;flex-direction:column;gap:4px;padding:18px 20px}
+.ev-body strong{font:600 1.25rem/1.15 var(--head);text-transform:uppercase;letter-spacing:.03em;color:#fff}
+.ev-loc{font-size:.95rem;color:#b9cbe2}
+.ev-added{display:inline-block;align-self:flex-start;margin-top:6px;font:600 .82rem/1 var(--head);letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:3px;color:#1b1206;background:var(--foil)}
+.ev-more{margin-top:auto;padding-top:8px;font:600 .85rem var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--ice)}
+#upcoming .event-tab{background:linear-gradient(180deg,#0b1a3e,#05070f)}
+@media (max-width:600px){.event-tabs{grid-template-columns:1fr}.ev-date{flex-basis:88px}}
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .tiles,.tiles-wc{grid-template-columns:repeat(3,1fr)}

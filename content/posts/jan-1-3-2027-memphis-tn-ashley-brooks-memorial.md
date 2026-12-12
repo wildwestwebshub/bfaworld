@@ -1,10 +1,18 @@
 ---
-title: "Jan 1-3, 2027 Memphis, TN – Ashley Brooks Memorial"
+title: "Ashley Brooks Memorial"
 date: "2026-11-05"
 category: "approved-events"
 url: "/2025-approved-events/jan-1-3-2027-memphis-tn-ashley-brooks-memorial/"
 images:
   - /images/2026/11/IMG_1283.jpeg
+event_name: "Ashley Brooks Memorial New Year's Show"
+event_month: "Jan"
+event_days: "1–3"
+event_year: "2027"
+event_start: "2027-01-01"
+event_end: "2027-01-03"
+location: "Memphis, TN"
+added: "$20,000 added Futurity · $10,000 added Derby"
 ---
 
 Ashley Brooks Memorial New Year's Show, Memphis TN (entry site tnibra). Onsite vet Dr. John Laster, Todd County Animal Clinic (https://toddcountyanimal.com/). Photographer Puhl Photography; webcast Brent Puhl.

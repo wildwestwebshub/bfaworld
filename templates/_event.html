@@ -1,0 +1,9 @@
+<a class="event-tab" href="{{ p.url }}">
+  <span class="ev-date"><span class="ev-m">{{ p.event_month }}</span><span class="ev-d">{{ p.event_days }}</span><span class="ev-y">{{ p.event_year }}</span></span>
+  <span class="ev-body">
+    <strong>{{ p.event_name or p.title }}</strong>
+    <span class="ev-loc">{% if p.venue %}{{ p.venue }} · {% endif %}{{ p.location }}</span>
+    {% if p.added %}<span class="ev-added">{{ p.added }}</span>{% endif %}
+    <span class="ev-more">Details{% if p.images %} &amp; flyer{% endif %} →</span>
+  </span>
+</a>
