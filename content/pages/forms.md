@@ -12,7 +12,7 @@ description: Forms, membership and event approval for the Barrel Futurities of A
 
 Owners and riders must be BFA members to compete in the BFA World Championship futurities.
 
-- [Join or renew online (NextGen Rodeo)](https://app.nextgenrodeo.com/tabs/profile/memberships?orgId=198)
+- [Join or renew online](https://www.jotform.com/app/231645698647169/page/2)
 - [2027 BFA Membership Application (PDF)](/documents/2026/06/BFA-Membership-Application-2027.pdf)
 
 ## For show producers

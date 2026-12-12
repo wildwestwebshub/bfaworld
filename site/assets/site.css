@@ -505,6 +505,7 @@ h3{font-size:1.25rem}
 .numbers-band .section-head a{color:var(--gold-lt)}
 .numbers-band .stat{background:linear-gradient(180deg,rgba(20,35,74,.85),rgba(5,7,15,.9));backdrop-filter:blur(2px)}
 .numbers-band .stat-row{margin-bottom:6px}
+.program-link{margin:0 0 24px}
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .tiles,.tiles-wc{grid-template-columns:repeat(3,1fr)}

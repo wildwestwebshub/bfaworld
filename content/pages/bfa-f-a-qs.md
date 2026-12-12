@@ -8,7 +8,7 @@ description: Membership, eligibility, added money, slots, stalls and check-in at
 
 Yes. The owner **and** rider must each be 2026 BFA members to compete in the BFA World Championship futurities. The Adequan Open 4D and XN Ranch Youth races do not require membership.
 
-Membership is $125.00 for the first household member and $25 for each additional family member (spouse and/or children 18 and under living at home). Membership is not retroactive: your application and fee must be submitted before you earn points or compete at the World Championship. [Join online](https://app.nextgenrodeo.com/tabs/profile/memberships?orgId=198).
+Membership is $125.00 for the first household member and $25 for each additional family member (spouse and/or children 18 and under living at home). Membership is not retroactive: your application and fee must be submitted before you earn points or compete at the World Championship. [Join online](https://www.jotform.com/app/231645698647169/page/2).
 </details>
 
 <details><summary>Are there Open races during the World Championship?</summary>
