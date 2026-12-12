@@ -66,4 +66,4 @@ Yes, in an exhibition class only, with no prizes of any kind. No ghost rides (ex
 Current registration papers (original or a current watermarked digital copy) showing the current owner, plus negative Coggins papers and a health certificate.
 </details>
 
-Still have a question? Contact the BFA office below, or use the [online entry form](https://www.jotform.com/app/231645698647169) and [mail-in forms](/forms/).
+Still have a question? Contact the BFA office below. Entry forms are posted on the [Forms page](/forms/) and in the BFA App when entries open.

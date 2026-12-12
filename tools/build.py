@@ -161,7 +161,7 @@ NAV = [
         {"label": "Finals schedule", "url": "/finals-schedule/"},
         {"label": "Draws", "url": "/news/bfa-2026-draw/"},
         {"label": "2026 results", "url": "/2026-bfawc-results/"},
-        {"label": "Forms & entries", "url": "/forms/"},
+        {"label": "Forms & membership", "url": "/forms/"},
         {"label": "FAQ", "url": "/bfa-f-a-qs/"},
     ]},
     {"label": "Standings", "url": "/standings/", "children": [
@@ -198,19 +198,19 @@ QUICK = [
 ]
 
 HOME_TILES = [
-    {"label": "Enter & forms", "url": "/forms/", "icon": "forms", "text": "Online entries, print forms, side-pots"},
+    {"label": "Forms", "url": "/forms/", "icon": "forms", "text": "2027 forms coming soon; membership"},
     {"label": "Standings", "url": "/standings/", "icon": "standings", "text": "Current standings and horses"},
     {"label": "2026 results", "url": "/2026-bfawc-results/", "icon": "results", "text": "World Championship results"},
     {"label": "Draws", "url": "/news/bfa-2026-draw/", "icon": "draw", "text": "2026 World Championship draws"},
     {"label": "Approved shows", "url": "/shows/", "icon": "shows", "text": "BFA-approved futurities"},
-    {"label": "Membership", "url": site["apps"]["membership"], "icon": "member", "text": "Join or renew for 2026"},
+    {"label": "Membership", "url": site["apps"]["membership"], "icon": "member", "text": "Join or renew online"},
 ]
 
 WC_TILES = [
     {"label": "Schedule", "url": "/finals-schedule/", "icon": "schedule", "text": "Day-by-day finals schedule"},
     {"label": "Draws", "url": "/news/bfa-2026-draw/", "icon": "draw", "text": "Draws for every class"},
     {"label": "Results", "url": "/2026-bfawc-results/", "icon": "results", "text": "2026 results by class"},
-    {"label": "Forms & entries", "url": "/forms/", "icon": "forms", "text": "Online and print-and-mail forms"},
+    {"label": "Forms", "url": "/forms/", "icon": "forms", "text": "2027 forms coming soon"},
     {"label": "BFA App", "url": site["apps"]["bfa_app"], "icon": "app", "text": "Entries and payments"},
     {"label": "Webcast", "url": "#webcast", "icon": "video", "text": "Watch on Rumble"},
 ]
