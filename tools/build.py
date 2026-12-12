@@ -221,7 +221,7 @@ env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True, 
 env.filters.update(tel=tel, slug=slugify, title_case=title_case,
                    mdinline=lambda s: Markup(markdown.markdown(str(s))[3:-4]))
 env.globals.update(site=site, icon=icon, quick_links=[{"label": a, "url": b} for a, b in QUICK],
-                   year=dt.date.today().year, build_id=dt.datetime.now().strftime("%Y%m%d%H%M"))
+                   year=max(dt.date.today().year, 2026), build_id=__import__("hashlib").md5((SITE / "assets/site.css").read_bytes() + (SITE / "assets/site.js").read_bytes()).hexdigest()[:8])
 
 pages_out = []  # (url, lastmod)
 
