@@ -475,6 +475,10 @@ h3{font-size:1.25rem}
 .ev-more{margin-top:auto;padding-top:8px;font:600 .85rem var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--ice)}
 #upcoming .event-tab{background:linear-gradient(180deg,#0b1a3e,#05070f)}
 @media (max-width:600px){.event-tabs{grid-template-columns:1fr}.ev-date{flex-basis:88px}}
+.results-cover{float:right;width:min(320px,40%);margin:0 0 24px 32px}
+.results-cover img{width:100%;height:auto}
+@media (max-width:700px){.results-cover{float:none;width:auto;max-width:360px;margin:0 auto 24px}}
+.results-grid{overflow:hidden}
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .tiles,.tiles-wc{grid-template-columns:repeat(3,1fr)}

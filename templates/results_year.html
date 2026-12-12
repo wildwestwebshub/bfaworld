@@ -3,6 +3,7 @@
 {% include "_pagehead.html" %}
 <div class="wrap section">
   {% if r.note %}<div class="notice">{{ r.note }}</div>{% endif %}
+  {% if r.cover %}<a class="flyer-card results-cover" href="{{ r.cover.src }}" data-lightbox data-caption="{{ r.cover.caption }}"><img src="{{ r.cover.src }}" alt="{{ r.cover.caption }}" loading="lazy" width="1261" height="1600"></a>{% endif %}
   {% if r.sections|length > 4 %}<nav class="jump">{% for s in r.sections %}<a href="#{{ s.title|slug }}">{{ s.title|title_case }}</a>{% endfor %}</nav>{% endif %}
   <div class="results-grid">{% for s in r.sections %}
     <section class="card result-block" id="{{ s.title|slug }}"><h2><span>{{ s.title|title_case }}</span></h2>
