@@ -373,6 +373,8 @@ h3{font-size:1.25rem}
 .tile:hover{border-color:var(--ice);box-shadow:0 16px 36px rgba(0,0,0,.45),0 0 0 1px var(--ice),0 0 24px rgba(28,140,240,.35)}
 /* buttons */
 .btn{color:#fff}
+.btn-cta,.btn-cta:visited{color:#140d02;font-weight:700;text-shadow:0 1px 0 rgba(255,244,214,.55)}
+.btn-cta:hover,.btn-cta:focus-visible{color:#000}
 .btn:hover{border-color:var(--ice)}
 .btn-outline{color:var(--black);border-color:var(--blue)}
 .btn-light{border-color:#cfd7e3;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04))}
