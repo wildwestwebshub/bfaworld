@@ -341,7 +341,7 @@ for year, groups in galleries.items():
     gallery_urls[int(year)] = url
     n = sum(len(g.get("photos", [])) for g in groups)
     write(url, "gallery.html", title=f"{year} Winner's Gallery",
-          lead=f"Champions of the {year} BFA World Championship.",
+          lead=groups[0].get("lead") or f"Champions of the {year} BFA World Championship.",
           description=f"Photos of the {year} BFA World Championship champions.", groups=groups, year=year,
           photographer=site.get("photographer") if int(year) >= 2026 else None,
           og_image=groups[0]["photos"][0]["src"] if n else None, body_class="t-gallery",
