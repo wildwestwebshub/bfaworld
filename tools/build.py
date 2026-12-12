@@ -220,6 +220,13 @@ WC_TILES = [
 env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True, trim_blocks=True, lstrip_blocks=True)
 env.filters.update(tel=tel, slug=slugify, title_case=title_case,
                    mdinline=lambda s: Markup(markdown.markdown(str(s))[3:-4]))
+def usd(v, whole=False):
+    if v is None:
+        return ""
+    v = float(v)
+    return f"${v:,.0f}" if whole or v == int(v) else f"${v:,.2f}"
+env.filters["usd"] = usd
+env.globals["payout"] = load_yaml("payout-2026.yaml")
 env.globals.update(site=site, icon=icon, quick_links=[{"label": a, "url": b} for a, b in QUICK],
                    year=max(dt.date.today().year, 2026), build_id=__import__("hashlib").md5((SITE / "assets/site.css").read_bytes() + (SITE / "assets/site.js").read_bytes()).hexdigest()[:8])
 

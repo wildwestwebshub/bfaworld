@@ -1,0 +1,21 @@
+{% set P = payout %}<section class="section" id="by-the-numbers">
+  <p class="eyebrow">{{ P.year }} BFA World Championships</p>
+  <h2>By the numbers</h2>
+  {% include "_payout_stats.html" %}
+  <h3>{{ P.title }}</h3>
+  <div class="prose payout-scroll"><table class="payout-table">
+    <thead><tr><th>Class</th><th>Entries</th><th>Purse</th><th>Added money</th><th>Total payout</th></tr></thead>
+    <tbody>{% for g in P.groups %}{% for c in g.classes %}
+      <tr><td>{{ c.name }}</td><td>{{ "{:,}".format(c.entries) }}</td><td>{{ c.purse|usd }}</td><td>{{ c.added|usd }}</td><td>{{ c.payout|usd }}</td></tr>{% endfor %}{% if g.classes|length > 1 %}
+      <tr class="subtotal"><td colspan="4">{{ g.name }} total</td><td>{{ g.subtotal|usd }}</td></tr>{% endif %}{% endfor %}
+    </tbody>
+    <tfoot><tr><td>All BFA classes</td><td>{{ "{:,}".format(P.totals.entries) }}</td><td>{{ P.totals.purse|usd }}</td><td>{{ P.totals.added|usd }}</td><td>{{ P.totals.payout|usd }}</td></tr></tfoot>
+  </table></div>
+  <div class="payout-incentives">{% for inc in P.incentives %}
+    <div class="prose"><h3>{{ inc.name }}</h3><table class="payout-table">
+      <tbody>{% for it in inc["items"] %}<tr><td>{{ it.name }}</td><td>{{ it.amount|usd }}</td></tr>{% endfor %}</tbody>
+      <tfoot><tr><td>Total</td><td>{{ inc.total|usd }}</td></tr></tfoot>
+    </table></div>{% endfor %}
+  </div>
+  <p class="payout-grand">Total {{ P.year }} payout: <strong>{{ P.grand_total|usd }}</strong></p>
+</section>

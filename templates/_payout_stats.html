@@ -1,0 +1,7 @@
+{% set P = payout %}<ul class="stat-row">
+  <li class="stat stat-big"><strong>{{ P.grand_total|usd(true) }}</strong><span>Total paid out in {{ P.year }}</span></li>
+  <li class="stat"><strong>{{ "{:,}".format(P.totals.entries) }}</strong><span>Entries</span></li>
+  <li class="stat"><strong>{{ P.totals.payout|usd(true) }}</strong><span>BFA class payout</span></li>
+  <li class="stat"><strong>{{ P.totals.added|usd(true) }}</strong><span>Added money</span></li>
+  <li class="stat"><strong>{{ (P.incentives|sum(attribute="total"))|usd(true) }}</strong><span>Future Fortunes &amp; Tomorrow Legends</span></li>
+</ul>

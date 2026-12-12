@@ -1,0 +1,209 @@
+# 2026 BFA World Championship payout summary (from BFA office spreadsheet 2026_BFA_summaryInfo.xlsx)
+year: 2026
+title: 2026 BFA Summary of Payout By Class
+groups:
+- name: 4-Year-Old Futurity
+  classes:
+  - name: 4-Year-Old Futurity
+    entries: 461
+    purse: 428728.0
+    added: 100000.0
+    payout: 528728.0
+  - name: Futurity Sale Grad Sidepot
+    entries: 18
+    purse: null
+    added: 15000.0
+    payout: 15000.0
+  - name: 4-Year-Old Fut Amateur Top 10
+    entries: 68
+    purse: 1360.0
+    added: 10000.0
+    payout: 11360.0
+  - name: 4-Year-Old Fut Juniors Top 5
+    entries: 20
+    purse: 400.0
+    added: 5000.0
+    payout: 5400.0
+  - name: 4-Year-Old Fut Rookie Rider
+    entries: 113
+    purse: 2260.0
+    added: 5000.0
+    payout: 7260.0
+  - name: 4-Year-Old Fut -First Time Run
+    entries: 221
+    purse: 4420.0
+    added: 50000.0
+    payout: 54420.0
+  subtotal: 622168.0
+- name: 5-Year-Old Futurity
+  classes:
+  - name: 5-Year-Old Futurity
+    entries: 197
+    purse: 84036.36
+    added: 25000.0
+    payout: 109036.36
+  - name: 5-Year-Old Fut Amateur Top 5
+    entries: 23
+    purse: 460.0
+    added: 5000.0
+    payout: 5460.0
+  - name: 5-Year-Old Fut Juniors Top 5
+    entries: 10
+    purse: 200.0
+    added: 5000.0
+    payout: 5200.0
+  subtotal: 119696.36
+- name: Juvenile
+  classes:
+  - name: Juvenile
+    entries: 291
+    purse: 132236.0
+    added: 50000.0
+    payout: 182236.0
+  - name: Juvenile Amateur Top 5 Avg
+    entries: 28
+    purse: 560.0
+    added: 5000.0
+    payout: 5560.0
+  - name: Juvenile Juniors Top 5 Avg
+    entries: 8
+    purse: 160.0
+    added: 3000.0
+    payout: 3160.0
+  - name: Juvenile Sales Stakes
+    entries: 4
+    purse: 3600.0
+    added: 0.0
+    payout: 3600.0
+  subtotal: 194556.0
+- name: Derby
+  classes:
+  - name: Derby
+    entries: 211
+    purse: 114340.0
+    added: 25000.0
+    payout: 139340.0
+  - name: Derby Amateur Top 5
+    entries: 32
+    purse: 640.0
+    added: 5000.0
+    payout: 5640.0
+  - name: Derby Juniors Top 5
+    entries: 18
+    purse: 360.0
+    added: 5000.0
+    payout: 5360.0
+  subtotal: 150340.0
+- name: Slot races
+  classes:
+  - name: $uper$takes
+    entries: 60
+    purse: null
+    added: 0.0
+    payout: 250000.0
+  - name: Freshmen Stakes
+    entries: 40
+    purse: null
+    added: 0.0
+    payout: 119000.0
+  subtotal: 369000.0
+- name: 4D races and sidepots
+  classes:
+  - name: Youth 4D - Saturday
+    entries: 53
+    purse: 5160.0
+    added: 1000.0
+    payout: 6160.0
+  - name: Youth 4D - Sunday
+    entries: 60
+    purse: 5800.0
+    added: 1000.0
+    payout: 6800.0
+  - name: Open 4D - Saturday
+    entries: 231
+    purse: 27512.0
+    added: 1500.0
+    payout: 29012.0
+  - name: Open 4D - Sunday
+    entries: 416
+    purse: 46806.0
+    added: 1500.0
+    payout: 48306.0
+  - name: Junior 4D SP - Saturday
+    entries: 30
+    purse: 600.0
+    added: 0.0
+    payout: 600.0
+  - name: Adult 4D SP - Saturday
+    entries: 82
+    purse: 1640.0
+    added: 0.0
+    payout: 1640.0
+  - name: Senior 4D SP - Saturday
+    entries: 34
+    purse: 680.0
+    added: 0.0
+    payout: 680.0
+  - name: Junior 4D SP - Sunday
+    entries: 32
+    purse: 640.0
+    added: 0.0
+    payout: 640.0
+  - name: Adult 4D SP - Sunday
+    entries: 136
+    purse: 2702.0
+    added: 0.0
+    payout: 2702.0
+  - name: Senior 4D SP - Sunday
+    entries: 48
+    purse: 960.0
+    added: 0.0
+    payout: 960.0
+  subtotal: 97500.0
+- name: Take2 Sidepot
+  classes:
+  - name: Take2 Sidepot for 2025 PIF Horses
+    entries: 339
+    purse: null
+    added: 25000.0
+    payout: 25000.0
+  subtotal: 25000.0
+totals:
+  entries: 3284
+  purse: 866260.36
+  added: 343000.0
+  payout: 1578260.36
+incentives:
+- name: Future Fortunes
+  items:
+  - name: 4/5 YO Futurity
+    amount: 40000.0
+  - name: Fortunes' Round
+    amount: 90000.0
+  - name: Fortunes Round Champ
+    amount: 90000.0
+  - name: FF Take2
+    amount: 25000.0
+  - name: Fast Five Teams Race
+    amount: 10000.0
+  - name: Juvenile
+    amount: 40000.0
+  - name: Juvenile Sire Slots
+    amount: 90000.0
+  - name: Mama's Money
+    amount: 30000.0
+  total: 415000.0
+- name: Tomorrow Legends
+  items:
+  - name: Juvenile
+    amount: 37500.0
+  - name: Futurity
+    amount: 37500.0
+  - name: Legendary Mamas 4/5 Futurity
+    amount: 10000.0
+  - name: Legendary Mamas Juvenile
+    amount: 10000.0
+  - name: Legendary Mamas Derby
+    amount: 10000.0
+  total: 105000.0
+grand_total: 2098260.36

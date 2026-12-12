@@ -35,6 +35,11 @@
   </div>
 </section>
 
+<section class="wrap section numbers-band">
+  <div class="section-head"><div><p class="eyebrow">{{ payout.year }} BFA World Championships</p><h2>By the numbers</h2></div><a href="/bfa-world-finals/#by-the-numbers">Full payout by class →</a></div>
+  {% include "_payout_stats.html" %}
+</section>
+
 <section class="wrap section">
   <div class="section-head"><div><p class="eyebrow">From the office</p><h2>Latest news</h2></div><a href="/news/">All news →</a></div>
   <div class="cards">{% for p in latest %}{% include "_card.html" %}{% endfor %}</div>
