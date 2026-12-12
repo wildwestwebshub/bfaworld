@@ -14,7 +14,6 @@ Owners and riders must be BFA members to compete in the BFA World Championship f
 
 - [Join or renew online (NextGen Rodeo)](https://app.nextgenrodeo.com/tabs/profile/memberships?orgId=198)
 - [2027 BFA Membership Application (PDF)](/documents/2026/06/BFA-Membership-Application-2027.pdf)
-- [2026 BFA Membership Application (PDF)](/documents/2026/01/BFA-Membership-Application-2026.pdf)
 
 ## For show producers
 
