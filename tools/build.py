@@ -207,7 +207,7 @@ HOME_TILES = [
 ]
 
 WC_TILES = [
-    {"label": "Schedule", "url": "/finals-schedule/", "icon": "schedule", "text": "Day-by-day finals schedule"},
+    {"label": "Schedule", "url": "/finals-schedule/", "icon": "schedule", "text": "2027 schedule: to be announced"},
     {"label": "Draws", "url": "/news/bfa-2026-draw/", "icon": "draw", "text": "Draws for every class"},
     {"label": "Results", "url": "/2026-bfawc-results/", "icon": "results", "text": "2026 results by class"},
     {"label": "Forms", "url": "/forms/", "icon": "forms", "text": "2027 forms coming soon"},

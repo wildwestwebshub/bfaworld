@@ -1,11 +1,13 @@
 ---
-title: 2026 Finals Schedule
+title: 2027 Finals Schedule
 url: /finals-schedule/
-description: Schedule for the 41st BFA World Championship, November 16–21, 2026, Lazy E Arena.
+description: Schedule for the 2027 BFA World Championships, November 13–20, 2027, Lazy E Arena, Guthrie, OK. To be announced.
 ---
 
-## BFA World Championship 2026 · 41st Anniversary · November 16–21, 2026
+## 2027 BFA World Championships · November 13–20, 2027 · Lazy E Arena, Guthrie, OK
 
-<figure class="doc-image"><a href="/images/2026/11/p13_Schedule-FINAL-v4-1-pdf.jpg"><img src="/images/2026/11/p13_Schedule-FINAL-v4-1-pdf.jpg" alt="2026 BFA World Championship final schedule" loading="lazy"></a><figcaption>Tap the schedule to open it full size.</figcaption></figure>
+<div class="notice tba"><strong>TO BE ANNOUNCED</strong></div>
 
-See also: [Draws](/news/bfa-2026-draw/) · [2026 Results](/2026-bfawc-results/) · [Stalls & RVs](/news/2026-stalls-rvs/) · [Check-in procedure](/news/lazy-e-check-in-procedure/)
+The 2027 finals schedule will be posted here and in the BFA App as soon as it is available.
+
+See also: [2026 Results](/2026-bfawc-results/) · [Forms & Membership](/forms/)
