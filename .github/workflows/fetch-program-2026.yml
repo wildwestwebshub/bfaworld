@@ -1,0 +1,38 @@
+# One-time: download the 2026 BFA World Championship program from Dropbox and save a smaller web copy.
+name: Copy and shrink 2026 program
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/fetch-program-2026.yml]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and compress
+        run: |
+          set -e
+          curl -fsSL -o original.pdf "https://www.dropbox.com/scl/fi/fcxcpiux1917wlneze4wx/2026BFAProgramforprint-FINAL-v4.pdf?rlkey=261ytngm31a5brgwsn6y9vmpc&dl=1"
+          ls -la original.pdf; file original.pdf
+          sudo apt-get -qq install -y ghostscript >/dev/null
+          out=site/documents/2026/12/2026-BFA-World-Championship-Program.pdf
+          mkdir -p site/documents/2026/12
+          for res in 150 120 96 72; do
+            gs -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=pdfwrite -dCompatibilityLevel=1.5 -dPDFSETTINGS=/ebook \
+              -dDownsampleColorImages=true -dColorImageResolution=$res -dColorImageDownsampleType=/Bicubic \
+              -dDownsampleGrayImages=true -dGrayImageResolution=$res -dDownsampleMonoImages=true -dMonoImageResolution=300 \
+              -dDetectDuplicateImages=true -sOutputFile="$out" original.pdf
+            size=$(stat -c %s "$out"); echo "res $res -> $size bytes"
+            [ "$size" -lt 20000000 ] && break
+          done
+          echo "$(stat -c %s original.pdf) -> $(stat -c %s $out)" > data/program-2026-size.txt
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add site/documents/2026/12/2026-BFA-World-Championship-Program.pdf data/program-2026-size.txt
+          git commit -m "Add web copy of 2026 BFA World Championship program" || echo "Nothing new"
+          git push
