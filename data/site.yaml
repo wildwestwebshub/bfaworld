@@ -38,10 +38,11 @@ wc:
   entry_deadline: October 20, 2026
 hero_images:   # action shots only; pos = focal point (x% y%) to keep horse head and rider in view
   - {src: /images/2026/11/wc/who-dat-epic-leader-brittany-hill-11-19-2026-jd-0039.jpg, pos: "66% 8%"}
-  - {src: /images/2026/11/wc/hella-wafer-kylie-weast-11-21-2026-ad-0251.jpg, pos: "68% 6%"}
+  - {src: /images/2026/11/wc/crosby-sage-u-feelin-froggy-11-15-2026-ad-0156.jpg, pos: "55% 2%"}
   - {src: /images/2026/11/wc/hi-rollin-roulette-kassie-mowry-11-19-2026-bd-0249.jpg, pos: "50% 35%"}
-  - {src: /images/2026/11/wc/too-bublin-famous-11-21-2026-ld-0018.jpg, pos: "70% 4%"}
-  - {src: /images/2026/11/wc/youthwinner-presleydavis-hpvalentino-11-14-2026-ad-0258.jpg, pos: "62% 10%"}
+  - {src: /images/2026/11/wc/trinityflemming-lkeddisellenbergstar-11-15-2026-ad-0214.jpg, pos: "55% 2%"}
+  - {src: /images/2026/11/wc/hella-wafer-kylie-weast-11-21-2026-ad-0251.jpg, pos: "68% 6%"}
+  - {src: /images/2026/11/wc/ember-lane-hh-uno-mas-peso-11-15-2026-ad-0112.jpg, pos: "55% 2%"}
 # Next World Championships (from the official 2027 flyer, Dec 2026)
 next_wc:
   year: 2027

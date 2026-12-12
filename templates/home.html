@@ -62,7 +62,7 @@
   <div class="wrap section">
     <div class="section-head"><div><p class="eyebrow">Thank you</p><h2>Title sponsors</h2></div><a href="/bfa-sponsors/">All sponsors →</a></div>
     <p>Thank you to the sponsors who make the BFA World Championship a success. Click a logo to visit their website, and be sure to tell them the BFA sent you!</p>
-    <ul class="logo-grid">{% for s in title_sponsors %}<li>{% if s.url %}<a href="{{ s.url }}" title="{{ s.name }}">{% endif %}{% if s.logo %}<img src="{{ s.logo }}" alt="{{ s.name }}" loading="lazy">{% else %}<span class="logo-name">{{ s.name }}</span>{% endif %}{% if s.url %}</a>{% endif %}</li>{% endfor %}</ul>
+    <ul class="logo-grid">{% for s in title_sponsors %}<li>{% if s.url %}<a href="{{ s.url }}" title="{{ s.name }}">{% else %}<span class="logo-box" title="{{ s.name }}">{% endif %}{% if s.logo %}<img src="{{ s.logo }}" alt="{{ s.name }}" loading="lazy">{% else %}<span class="logo-name">{{ s.name }}</span>{% endif %}{% if s.url %}</a>{% else %}</span>{% endif %}</li>{% endfor %}</ul>
     <p class="small">Sponsorship levels are available. Contact <a href="mailto:{{ site.sponsorship.email }}">{{ site.sponsorship.name }}</a>.</p>
   </div>
 </section>

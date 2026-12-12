@@ -1,27 +1,27 @@
 # role = what they sponsor (shown on Sponsors page). title: true = shown in homepage Title Sponsors row.
-- {name: "Adequan i.m.", role: "Open 4D & Futurity Year-End Bonus Sponsor", logo: /images/2024/09/Adequan_im_Horz_006747_1024.png, url: "https://adequan.com/", title: true}
-- {name: "NextGen Rodeo App", role: "Freshmen Slot Race Sponsor", logo: /images/2025/08/NG_HighRes-scaled.jpeg, title: true}
-- {name: "Diamond R Trailers", role: "Derby Title Sponsor", logo: /images/2023/08/DIAMOND-R-LOGO.png, url: "https://diamondrtrailers.com/", title: true}
-- {name: "4M Equine Ranch", role: "$uper$takes Sponsor", logo: /images/2024/03/4M-Logo-Black.png, url: "https://4mequineranch.com", title: true}
-- {name: "MJ Balm", role: "Five Year Old Futurity Title Sponsor", logo: /images/2026/08/IMG_8172.jpeg, url: "https://www.mjbalm.com/", title: true}
-- {name: "Barn Boss App", role: "Five Year Old Futurity Title Sponsor", logo: /images/2026/08/IMG_8171.jpeg, url: "https://mybarnboss.com", title: true}
-- {name: "Equine Health Solutions", role: "Tractor Drag Sponsor", logo: /images/2026/08/IMG_7962.jpeg, url: "https://equinehealthsolutions.com/", title: true}
-- {name: "100K Equine", role: "Five Year Old Futurity Amateur Sponsor", logo: /images/2025/03/100K-EQUINE-LOGO.png, url: "https://100Kequine.com", title: true}
-- {name: "Bent Halo Saddlery", role: "Derby Amateur Sponsor", logo: /images/2023/08/benthalo.jpg, url: "https://benthalosaddlery.com", title: true}
-- {name: "Performance Stall Mats", role: "5 Year Old Futurity Junior Rider Sponsor", logo: /images/2025/08/AHPERFORMANCE-STALL-MATS.png, url: "https://performancestallmats.com", title: true}
-- {name: "Mission Ranch", role: "Derby Junior Rider Sponsor", logo: /images/2023/01/Mission_Ranch_Performance_Horses_300.jpg, url: "https://www.facebook.com/pg/MissionRanchPerformanceHorses/", title: true}
-- {name: "Med Vet Pharmaceuticals (MVP)", role: "MVP Juvenile Futurity Title Sponsor", logo: /images/2023/01/mvp_250-1.png, url: "https://www.medvetpharm.com/health-categories/", title: true}
-- {name: "WD Feed Equine Spa", role: "Juvenile Junior Rider Sponsor", logo: /images/2026/10/wdfeedspa.png, url: "https://www.facebook.com/Wdfeedequinespa", title: true}
-- {name: "XN Ranch", role: "Junior Barrel Race Sponsor", logo: /images/2024/11/XN-1.jpg, url: "https://www.facebook.com/pg/XN-Ranch-Barrel-Races-158506310831128/", title: true}
-- {name: "Organnact Equine USA", role: "4 Year Old Futurity Amateur Sponsor", logo: /images/2024/02/ORGANNACT_USA_YELLOW_GREEN.png, url: "https://organnact.com", title: true}
-- {name: "Yeti", role: "4 Year Old Futurity Junior Rider Sponsor", logo: /images/2023/01/yeti.jpg, url: "https://www.yeti.com/", title: true}
-- {name: "Koolspeed Feed", role: "4 Year Old Rookie Rider Sponsor", logo: /images/2024/11/Screen-Shot-2024-11-02-at-1.43.18-PM.png, url: "https://mannsvilleagcenter.com/horse-feeds/koolspeed/koolspeed/", title: true}
-- {name: "Outlaw Equine Hospital & Rehab | Outlaw Stallion Station", role: "First Time 4 Year Old Futurity Sponsor", logo: /images/2026/08/outlawequine.jpg, url: "https://outlawequinevet.com", title: true}
-- {name: "Reliance Ranches", role: "Freshmen Slot Race Sponsor", logo: /images/2026/10/relianceranchlogo.png, title: true}
-- {name: "Steinmetz Signature Co.", role: "BFA World Sales $takes Sponsor", logo: /images/2026/08/IMG_1460.jpeg, url: "https://steinmetzco.com/", title: true}
-- {name: "Succeed Equine", role: "Judges Barrel Sponsor", logo: /images/2026/10/succeedlogo.png, url: "https://www.succeed-equine.com/", title: true}
-- {name: "Shiloh Saddlery", role: "$uper$takes Saddle Sponsor", url: "https://shilohsaddlery.net", title: true}
-- {name: "Delicious Horse Treats", logo: /images/2025/08/delicioushorsetreats.jpg, url: "https://delicioushorsetreats.com/"}
+- {name: "Adequan i.m.", role: "Open 4D & Futurity Year-End Bonus Sponsor", logo: /images/2026/12/sponsors/adequan.png, url: "https://adequan.com/", title: true}
+- {name: "NextGen Rodeo App", role: "Freshmen Slot Race Sponsor", logo: /images/2026/12/sponsors/nextgen-rodeo.png, title: true}
+- {name: "Diamond R Trailers", role: "Derby Title Sponsor", logo: /images/2026/12/sponsors/diamond-r-trailers.png, url: "https://diamondrtrailers.com/", title: true}
+- {name: "4M Equine Ranch", role: "$uper$takes Sponsor", logo: /images/2026/12/sponsors/4m-equine-ranch.png, url: "https://4mequineranch.com", title: true}
+- {name: "MJ Balm", role: "Five Year Old Futurity Title Sponsor", logo: /images/2026/12/sponsors/mj-balm.png, url: "https://www.mjbalm.com/", title: true}
+- {name: "Barn Boss App", role: "Five Year Old Futurity Title Sponsor", logo: /images/2026/12/sponsors/barn-boss.png, url: "https://mybarnboss.com", title: true}
+- {name: "Equine Health Solutions", role: "Tractor Drag Sponsor", logo: /images/2026/12/sponsors/equine-health-solutions.png, url: "https://equinehealthsolutions.com/", title: true}
+- {name: "100K Equine", role: "Five Year Old Futurity Amateur Sponsor", logo: /images/2026/12/sponsors/100k-equine.png, url: "https://100Kequine.com", title: true}
+- {name: "Bent Halo Saddlery", role: "Derby Amateur Sponsor", logo: /images/2026/12/sponsors/bent-halo.png, url: "https://benthalosaddlery.com", title: true}
+- {name: "Performance Stall Mats", role: "5 Year Old Futurity Junior Rider Sponsor", logo: /images/2026/12/sponsors/performance-stall-mats.png, url: "https://performancestallmats.com", title: true}
+- {name: "Mission Ranch", role: "Derby Junior Rider Sponsor", logo: /images/2026/12/sponsors/mission-ranch.png, url: "https://www.facebook.com/pg/MissionRanchPerformanceHorses/", title: true}
+- {name: "Med Vet Pharmaceuticals (MVP)", role: "MVP Juvenile Futurity Title Sponsor", logo: /images/2026/12/sponsors/mvp.png, url: "https://www.medvetpharm.com/health-categories/", title: true}
+- {name: "WD Feed Equine Spa", role: "Juvenile Junior Rider Sponsor", logo: /images/2026/10/wdfeedspa.png, url: "https://www.facebook.com/Wdfeedequinespa"}
+- {name: "XN Ranch", role: "Junior Barrel Race Sponsor", logo: /images/2026/12/sponsors/xn-ranch.png, url: "https://www.facebook.com/pg/XN-Ranch-Barrel-Races-158506310831128/", title: true}
+- {name: "Organnact Equine USA", role: "4 Year Old Futurity Amateur Sponsor", logo: /images/2024/02/ORGANNACT_USA_YELLOW_GREEN.png, url: "https://organnact.com"}
+- {name: "Yeti", role: "4 Year Old Futurity Junior Rider Sponsor", logo: /images/2023/01/yeti.jpg, url: "https://www.yeti.com/"}
+- {name: "Koolspeed Feed", role: "4 Year Old Rookie Rider Sponsor", logo: /images/2024/11/Screen-Shot-2024-11-02-at-1.43.18-PM.png, url: "https://mannsvilleagcenter.com/horse-feeds/koolspeed/koolspeed/"}
+- {name: "Outlaw Equine Hospital & Rehab | Outlaw Stallion Station", role: "First Time 4 Year Old Futurity Sponsor", logo: /images/2026/12/sponsors/outlaw-equine.png, url: "https://outlawequinevet.com", title: true}
+- {name: "Reliance Ranches", role: "Freshmen Slot Race Sponsor", logo: /images/2026/12/sponsors/reliance-ranches.png, title: true}
+- {name: "Steinmetz Signature Co.", role: "BFA World Sales $takes Sponsor", logo: /images/2026/08/IMG_1460.jpeg, url: "https://steinmetzco.com/"}
+- {name: "Succeed Equine", role: "Judges Barrel Sponsor", logo: /images/2026/10/succeedlogo.png, url: "https://www.succeed-equine.com/"}
+- {name: "Shiloh Saddlery", logo: /images/2026/12/sponsors/shiloh-saddlery.png, role: "$uper$takes Saddle Sponsor", url: "https://shilohsaddlery.net", title: true}
+- {name: "Delicious Horse Treats", logo: /images/2026/12/sponsors/delicious-horse-treats.png, url: "https://delicioushorsetreats.com/", title: true}
 - {name: "Future Fortunes", logo: /images/2025/08/FutureFortunesLogo-4c.png, url: "https://futurefortunesinc.com"}
 - {name: "Future Fortunes Mama's Money", logo: /images/2026/05/MamasMoney-scaled-e1778088495622.png, url: "https://futurefortunesinc.com"}
 - {name: "Vetline Equine Products", logo: /images/2024/02/Vetline-Patch-graphic.png, url: "https://vetlineequine.com/"}

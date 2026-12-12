@@ -480,6 +480,13 @@ h3{font-size:1.25rem}
 @media (max-width:700px){.results-cover{float:none;width:auto;max-width:360px;margin:0 auto 24px}}
 .results-grid{overflow:hidden}
 .notice.tba{text-align:center;font:700 clamp(1.6rem,4vw,2.4rem)/1.2 var(--head);letter-spacing:.08em;padding:28px}
+.logo-grid li>.logo-box{display:flex;align-items:center;justify-content:center;height:100px;background:#fff;border-radius:6px;padding:6px;border:1px solid rgba(121,214,255,.4)}
+.logo-grid li a{padding:6px}
+.logo-grid img{max-height:100%;max-width:100%}
+@keyframes fade6{0%{opacity:0}3%,17%{opacity:1}20%,100%{opacity:0}}
+.hero-slide{animation:fade6 36s infinite}
+.hero-slide:nth-child(1){animation-delay:-1s}.hero-slide:nth-child(2){animation-delay:5s}.hero-slide:nth-child(3){animation-delay:11s}.hero-slide:nth-child(4){animation-delay:17s}.hero-slide:nth-child(5){animation-delay:23s}.hero-slide:nth-child(6){animation-delay:29s}
+@media (prefers-reduced-motion:reduce){.hero-slide{animation:none}}
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .tiles,.tiles-wc{grid-template-columns:repeat(3,1fr)}
