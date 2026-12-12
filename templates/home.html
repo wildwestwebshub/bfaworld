@@ -20,6 +20,11 @@
   {% for t in tiles %}<a class="tile" href="{{ t.url }}">{{ icon(t.icon) }}<strong>{{ t.label }}</strong><span>{{ t.text }}</span></a>{% endfor %}
 </section>
 
+<section class="band band-cosmic numbers-band"><div class="wrap section">
+  <div class="section-head"><div><p class="eyebrow">{{ payout.year }} BFA World Championships</p><h2>By the numbers</h2></div><a href="/bfa-world-finals/#by-the-numbers">Full payout by class →</a></div>
+  {% include "_payout_stats.html" %}
+</div></section>
+
 <section class="band about-band">
   <div class="wrap split">
     <div>
@@ -33,11 +38,6 @@
     <a class="flyer-card" href="{{ site.next_wc.flyer }}" data-lightbox data-caption="{{ site.next_wc.title }}, {{ site.next_wc.dates }}"><img src="{{ site.next_wc.flyer }}" alt="{{ site.next_wc.title }}: {{ site.next_wc.dates }} at the {{ site.next_wc.venue }}, {{ site.next_wc.city }}. Over $1.5 million paid out in 2026. 4 and 5 Year Old Futurity nominations due January 15, 2027." loading="lazy"></a>
     </div>
   </div>
-</section>
-
-<section class="wrap section numbers-band">
-  <div class="section-head"><div><p class="eyebrow">{{ payout.year }} BFA World Championships</p><h2>By the numbers</h2></div><a href="/bfa-world-finals/#by-the-numbers">Full payout by class →</a></div>
-  {% include "_payout_stats.html" %}
 </section>
 
 <section class="wrap section">

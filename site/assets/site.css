@@ -501,6 +501,10 @@ h3{font-size:1.25rem}
 .payout-table tfoot td{font-weight:700;background:#0b1a3c;color:#fff}
 .payout-incentives{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
 .payout-grand{font:700 1.4rem var(--head);letter-spacing:.04em;text-transform:uppercase}
+.numbers-band h2{color:#fff}
+.numbers-band .section-head a{color:var(--gold-lt)}
+.numbers-band .stat{background:linear-gradient(180deg,rgba(20,35,74,.85),rgba(5,7,15,.9));backdrop-filter:blur(2px)}
+.numbers-band .stat-row{margin-bottom:6px}
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .tiles,.tiles-wc{grid-template-columns:repeat(3,1fr)}
