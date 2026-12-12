@@ -32,7 +32,7 @@ The year-end futurity bonus program pays the top six futurity horses:
 - **5 Year Old Futurity**, with Amateur and Junior Rider divisions
 - **Derby** (5 to 7 year olds), with Amateur and Junior Rider divisions
 - **Juvenile** (3 year olds), with Amateur and Junior Rider divisions
-- **Juvenile Sale Stakes**, **BFA $uper$takes**, **Junior Barrel Race** (18 and under) and **Open 4D**
+- **Juvenile Sale Stakes**, **BFA $uper$takes Slot Race**, **Freshmen Slot Race**, **Junior Barrel Race** (18 and under) and **Open 4D**
 
 ## Holding a colt over for the 5 Year Old Futurity
 
