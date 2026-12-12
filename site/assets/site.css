@@ -526,3 +526,11 @@ h3{font-size:1.25rem}
 @media print{.topbar,.site-header,.site-footer,.lightbox{display:none}}
 .ballot{border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:8px;overflow:hidden;background:#fff;margin:1.5em 0}
 .ballot iframe{display:block;width:100%;height:1400px;border:0}
+.photog-card{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin:0 0 32px;padding:22px 26px;border-radius:10px;border:1px solid var(--gold);position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(rgba(3,8,30,.45),rgba(3,8,30,.45)),#06102e url(/assets/img/cosmic.jpg) center/cover;box-shadow:var(--shadow)}
+.photog-card::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--hex) left/14px 24px;opacity:.6}
+.pc-left{display:flex;flex-direction:column;gap:2px}
+.pc-eyebrow{font:400 1.3rem/1 var(--script);color:var(--gold)}
+.photog-card strong{font:700 clamp(1.4rem,3vw,2rem)/1.1 var(--head);text-transform:uppercase;letter-spacing:.04em;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pc-sub{color:#cfe0f5;font-size:.95rem}
+.gallery-group + .photog-card,.section > .photog-card:last-of-type{margin-top:40px}

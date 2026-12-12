@@ -2,9 +2,17 @@
 {% block main %}
 {% include "_pagehead.html" %}
 <div class="wrap section">
+  {% if photographer %}<aside class="photog-card">
+    <div class="pc-left"><span class="pc-eyebrow">Official photographer</span><strong>{{ photographer.name }}</strong><span class="pc-sub">Photos of the {{ year }} BFA World Championship</span></div>
+    <div class="pc-right"><a class="btn btn-cta" href="{{ photographer.url }}">View &amp; order photos</a></div>
+  </aside>{% endif %}
   {% for g in groups %}<section class="gallery-group">{% if g.title %}<h2>{{ g.title|title_case }}</h2>{% endif %}{% if g.credit %}<p class="small">{{ g.credit|mdinline }}</p>{% endif %}
     <div class="gallery">{% for ph in g.photos %}<figure><a href="{{ ph.src }}" data-lightbox data-caption="{{ ph.caption or '' }}"><img src="{{ ph.thumb or ph.src }}" alt="{{ ph.caption or (g.title ~ ' photo') }}" loading="lazy"></a>{% if ph.caption %}<figcaption>{{ ph.caption }}</figcaption>{% endif %}</figure>{% endfor %}</div>
   </section>{% endfor %}
+  {% if photographer %}<aside class="photog-card">
+    <div class="pc-left"><span class="pc-eyebrow">Official photographer</span><strong>{{ photographer.name }}</strong><span class="pc-sub">Photos of the {{ year }} BFA World Championship</span></div>
+    <div class="pc-right"><a class="btn btn-cta" href="{{ photographer.url }}">View &amp; order photos</a></div>
+  </aside>{% endif %}
   <p class="back"><a href="/results-archives/">← All results and galleries</a></p>
 </div>
 {% endblock %}
