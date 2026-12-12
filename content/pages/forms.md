@@ -18,4 +18,4 @@ Owners and riders must be BFA members to compete in the BFA World Championship f
 
 ## For show producers
 
-- [Event Approval / Co-Sanction Request (PDF)](/documents/2026/01/BFA_Event_Endorsement_Request-2026.pdf-BFA-Funds9155.pdf). Co-sanctioning with the BFA lets your contestants earn year-end award points. See the [approval requirements](/shows/#get-approved).
+- [2027 Event Approval / Co-Sanction Request (PDF)](/documents/2026/12/BFA_Event_Endorsement_Request-2027.pdf). Co-sanctioning with the BFA lets your contestants earn year-end award points. See the [approval requirements](/shows/#get-approved).

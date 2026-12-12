@@ -1,4 +1,4 @@
-Want your futurity to be BFA approved? Download the [2026 Event Approval / Co-Sanction Request (PDF)](/documents/2026/01/BFA_Event_Endorsement_Request-2026.pdf-BFA-Funds9155.pdf) and review the requirements below. Co-sanctioned events let BFA members earn year-end award points.
+Want your futurity to be BFA approved? Download the [2027 Event Approval / Co-Sanction Request (PDF)](/documents/2026/12/BFA_Event_Endorsement_Request-2027.pdf) and review the requirements below. Co-sanctioned events let BFA members earn year-end award points.
 
 ### General requirements
 
