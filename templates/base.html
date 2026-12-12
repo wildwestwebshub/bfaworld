@@ -8,7 +8,7 @@
 <link rel="canonical" href="{{ site.base_url }}{{ url }}">
 <meta property="og:title" content="{{ title or site.name }}">
 <meta property="og:description" content="{{ description or site.description }}">
-<meta property="og:image" content="{{ site.base_url }}{{ og_image or site.hero_images[0] }}">
+<meta property="og:image" content="{{ site.base_url }}{{ og_image or site.hero_images[0].src or site.hero_images[0] }}">
 <meta property="og:type" content="{{ 'article' if post else 'website' }}">
 <link rel="icon" href="/assets/img/bfa-emblem-gold.png">
 <link rel="preload" href="/assets/fonts/oswald-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>

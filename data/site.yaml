@@ -36,12 +36,12 @@ wc:
   venue: Lazy E Arena
   city: Guthrie, Oklahoma
   entry_deadline: October 20, 2026
-hero_images:
-  - /images/2026/11/wc/who-dat-epic-leader-brittany-hill-11-19-2026-jd-0039.jpg
-  - /images/2026/11/wc/hella-wafer-kylie-weast-11-21-2026-gd-0036.jpg
-  - /images/2026/11/wc/hi-rollin-roulette-kassie-mowry-11-19-2026-bd-0249.jpg
-  - /images/2026/11/wc/wild-streak-n-vegas-brynn-hinton-11-21-2026-gd-0043.jpg
-  - /images/2026/11/wc/vq-nadinolena-jeff-varner-11-21-2026-gd-0047.jpg
+hero_images:   # action shots only; pos = focal point (x% y%) to keep horse head and rider in view
+  - {src: /images/2026/11/wc/who-dat-epic-leader-brittany-hill-11-19-2026-jd-0039.jpg, pos: "66% 8%"}
+  - {src: /images/2026/11/wc/hella-wafer-kylie-weast-11-21-2026-ad-0251.jpg, pos: "68% 6%"}
+  - {src: /images/2026/11/wc/hi-rollin-roulette-kassie-mowry-11-19-2026-bd-0249.jpg, pos: "50% 35%"}
+  - {src: /images/2026/11/wc/too-bublin-famous-11-21-2026-ld-0018.jpg, pos: "70% 4%"}
+  - {src: /images/2026/11/wc/youthwinner-presleydavis-hpvalentino-11-14-2026-ad-0258.jpg, pos: "62% 10%"}
 # Next World Championships (from the official 2027 flyer, Dec 2026)
 next_wc:
   year: 2027

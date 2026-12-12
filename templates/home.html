@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block main %}
 <section class="hero">
-  <div class="hero-slides" aria-hidden="true">{% for img in site.hero_images %}<div class="hero-slide" style="background-image:url('{{ img }}')"></div>{% endfor %}</div>
+  <div class="hero-slides" aria-hidden="true">{% for img in site.hero_images %}<div class="hero-slide" style="background-image:url('{{ img.src or img }}'){% if img.pos %};background-position:{{ img.pos }}{% endif %}"></div>{% endfor %}</div>
   <img class="hero-emblem" src="/assets/img/bfa-emblem-gold.png" alt="" width="530" height="325">
   <div class="wrap hero-in">
     <p class="eyebrow">World Championships</p>
