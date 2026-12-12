@@ -28,13 +28,11 @@ The year-end futurity bonus program pays the top six futurity horses:
 
 ## Classes at the World Championship
 
-After a board survey with online voting, members chose to keep the 4-year-old and 5-year-old futurities as separate classes.
-
 - **4 Year Old Futurity**, with Amateur, Junior Rider, 4 Year Old Beginners (first-time) and Sale Graduate divisions
 - **5 Year Old Futurity**, with Amateur and Junior Rider divisions
 - **Derby** (5 to 7 year olds), with Amateur and Junior Rider divisions
 - **Juvenile** (3 year olds), with Amateur and Junior Rider divisions
-- **Juvenile Sale Stakes**, **BFA $uper$takes**, **Junior Barrel Race** (18 and under), **Open 4D** and **Open High Rollers**
+- **Juvenile Sale Stakes**, **BFA $uper$takes**, **Junior Barrel Race** (18 and under) and **Open 4D**
 
 ## Holding a colt over for the 5 Year Old Futurity
 
