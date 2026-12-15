@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block main %}
+{% include "_pagehead.html" %}
+<div class="wrap content-wrap">
+  <article class="prose">
+    <p class="form-ok" id="paid" hidden><strong>Payment received. Thank you!</strong></p>
+    {{ body|safe }}
+    <script>if(new URLSearchParams(location.search).get('paid')==='1')document.getElementById('paid').hidden=false;</script>
+  </article>
+</div>
+{% endblock %}

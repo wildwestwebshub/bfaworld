@@ -9,7 +9,7 @@ and writes plain HTML into site/. Run from the repo root:
 Never edit files in site/*.html by hand: edit content/, data/ or templates/ and rebuild.
 site/images, site/documents and site/assets are kept as they are.
 """
-import csv, datetime as dt, html, os, re, shutil, sys
+import csv, datetime as dt, html, json, os, re, shutil, sys
 from collections import OrderedDict
 from pathlib import Path
 
@@ -246,7 +246,7 @@ def nav_for(url):
 def write(url, template, lastmod=None, **ctx):
     ctx.setdefault("title", "")
     ctx.setdefault("eyebrow", site["tagline"])
-    out = env.get_template(template).render(url=url, nav=nav_for(url), **ctx)
+    out = env.get_template(template).render(url=ctx.pop("url_override", url), nav=nav_for(url), **ctx)
     out = re.sub(r"\n\s*\n+", "\n", out)
     path = SITE / ("404.html" if url == "/404" else url.strip("/") + "/index.html")
     if url == "/":
@@ -367,6 +367,58 @@ write("/results-archives/", "results_index.html", title="Results",
       description="BFA World Championship results archive and winner's galleries.", results=results,
       extra_galleries=[{"year": y, "url": u} for y, u in sorted(gallery_urls.items(), reverse=True) if y not in have],
       crumbs=[{"label": "Home", "url": "/"}])
+
+# ---------------------------------------------------------------- online forms (data/forms/<id>.yaml)
+# Each form becomes a page that posts to the Worker (worker/), which saves submissions for the admin
+# spreadsheet at /admin/ and, when the form has a `payment:` block, sends the person to Stripe to pay.
+def payment_json(pay):
+    if not pay:
+        return None
+    fee = pay.get("processing_fee") or {}
+    return {"currency": pay.get("currency", "usd"),
+            "items": [{"label": i["label"], "cents": round(float(i["amount"]) * 100), "per_filled": i.get("per_filled")} for i in pay["items"]],
+            "fee": {"label": fee.get("label", "Processing fee"), "percent": float(fee.get("percent") or 0),
+                    "fixed_cents": round(float(fee.get("fixed") or 0) * 100)}}
+
+forms_index = []
+for fp in sorted((ROOT / "data/forms").glob("*.yaml")):
+    mf = yaml.safe_load(fp.read_text())
+    mf["id"] = fp.stem
+    for f in mf["fields"]:
+        f.setdefault("type", "text")
+        if f["type"] == "note":
+            f["html"] = md(f.get("text", ""))
+        elif f["type"] != "heading" and not f.get("name"):
+            f["name"] = slugify(f["label"]).replace("-", "_")
+    names = [f["name"] for f in mf["fields"] if f.get("name")]
+    assert len(names) == len(set(names)), f"{fp.name}: two questions have the same name"
+    thanks = mf["url"].rstrip("/") + "/thanks/"
+    pay = payment_json(mf.get("payment"))
+    write(mf["url"], "form.html", title=mf["title"], lead=mf.get("lead"), description=mf.get("description") or mf.get("lead"),
+          intro=md(mf.get("intro", "")) if mf.get("intro") else None, form=mf, payment=pay, crumbs=[{"label": "Home", "url": "/"}])
+    write(thanks, "form_thanks.html", title=mf.get("thanks_title", "Thank you"), body=md(mf.get("thanks_text", "Your form was received.")),
+          crumbs=[{"label": "Home", "url": "/"}])
+    (SITE / "assets/forms").mkdir(parents=True, exist_ok=True)
+    (SITE / f"assets/forms/{mf['id']}.json").write_text(json.dumps({
+        "id": mf["id"], "title": mf.get("admin_title", mf["title"]), "url": mf["url"], "thanks_url": thanks, "payment": pay,
+        "fields": [{k: f[k] for k in ("name", "label", "type", "required", "sensitive") if k in f} for f in mf["fields"]]}, indent=1))
+    forms_index.append({"id": mf["id"], "title": mf.get("admin_title", mf["title"]), "url": mf["url"]})
+if (SITE / "assets/forms").exists():
+    (SITE / "assets/forms/index.json").write_text(json.dumps(forms_index, indent=1))
+
+# Starter copies of old JotForm forms (data/app-starters/*.json): offered on the admin "New form" page.
+(SITE / "assets/app-starters").mkdir(parents=True, exist_ok=True)
+starters = []
+for fp in sorted((ROOT / "data/app-starters").glob("*.json")):
+    d = json.loads(fp.read_text())
+    (SITE / f"assets/app-starters/{fp.name}").write_text(json.dumps(d, indent=1))
+    starters.append({"id": fp.stem, "title": d["title"], "note": d.get("_source", "")})
+(SITE / "assets/app-starters/index.json").write_text(json.dumps(starters, indent=1))
+
+# BFA App pages (/app/...) are made by the Worker from forms built in the admin area. This shell gives them the site's
+# header and footer; it isn't a real page, so it stays out of the sitemap.
+write("/app/_shell/", "app_shell.html", title="__TITLE__", description="__DESCRIPTION__", url_override="__URL__")
+pages_out.pop()
 
 write("/404", "404.html", title="Page not found")
 

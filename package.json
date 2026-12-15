@@ -1,0 +1,16 @@
+{
+  "name": "bfaworld",
+  "private": true,
+  "description": "BFA website Worker (online forms, admin area, AI form helper). The static site is built by tools/build.py.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

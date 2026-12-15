@@ -567,3 +567,47 @@ h3{font-size:1.25rem}
 .photog-card strong{font:700 clamp(1.4rem,3vw,2rem)/1.1 var(--head);text-transform:uppercase;letter-spacing:.04em;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
 .pc-sub{color:#cfe0f5;font-size:.95rem}
 .gallery-group + .photog-card,.section > .photog-card:last-of-type{margin-top:40px}
+
+/* ---------- online forms (e.g. /membership-application/) ---------- */
+.bfa-form{display:flex;flex-wrap:wrap;gap:0 4%;margin-top:1em}
+.bfa-form .form-section{flex:0 0 100%;font-size:1.3rem;margin:1.4em 0 .4em;padding-bottom:6px;border-bottom:2px solid var(--gold)}
+.bfa-form .form-note{flex:0 0 100%;font-size:.95rem;color:var(--muted)}
+.bfa-form .field{flex:0 0 100%;margin:0 0 14px}
+.bfa-form .field.half{flex-basis:48%}
+.bfa-form label,.bfa-form legend{display:block;font:600 .85rem var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--black);margin-bottom:5px}
+.bfa-form fieldset{border:0;margin:0;padding:0}
+.bfa-form input:not([type=checkbox]):not([type=radio]),.bfa-form select,.bfa-form textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #b9c5d8;border-radius:6px;background:#fff;color:var(--ink)}
+.bfa-form input:focus,.bfa-form select:focus,.bfa-form textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.bfa-form label.choice{display:flex;gap:10px;align-items:flex-start;font:400 1rem/1.4 var(--body);letter-spacing:0;text-transform:none;margin:6px 0}
+.bfa-form label.choice input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--brand-dark)}
+.bfa-form .req{color:#b3261e}
+.bfa-form .help{font-size:.88rem;color:var(--muted);margin:4px 0 0}
+.bfa-form .small,.bfa-form .btn{flex:0 0 auto}
+.bfa-form .small{flex-basis:100%}
+.bfa-form .btn[disabled]{opacity:.7}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-error{background:#fdecea;border:1px solid #e0a29c;color:#8a1c14;padding:10px 14px;border-radius:6px}
+@media (max-width:640px){.bfa-form .field.half{flex-basis:100%}}
+.pay-summary{flex:0 0 100%}
+.pay-summary table{width:100%;max-width:520px;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:6px}
+.pay-summary th,.pay-summary td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+.pay-summary td{text-align:right;white-space:nowrap}
+.pay-summary tfoot th,.pay-summary tfoot td{font:600 1.1rem var(--head);background:var(--black);color:var(--gold-lt)}
+.form-ok{background:#e8f6ec;border:1px solid #9fd1ad;color:#1d5a2c;padding:10px 14px;border-radius:6px}
+.prose .pay-summary table{display:table;min-width:0;width:100%;table-layout:auto}
+.prose .pay-summary tbody th{background:#fff;color:var(--ink);font:400 1rem/1.35 var(--body);letter-spacing:0;text-transform:none;white-space:normal}
+.prose .pay-summary tfoot th,.prose .pay-summary tfoot td{background:var(--black);color:var(--gold-lt);font:600 1.1rem var(--head)}
+/* BFA App (/app/): online forms built in the admin area */
+.app-menu section{margin:0 0 2em}
+.app-menu h2{font-size:1.4rem;border-bottom:2px solid var(--gold);padding-bottom:6px}
+.app-buttons{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.app-button{display:block;padding:16px 18px;border-radius:8px;background:var(--black);color:var(--gold-lt);text-decoration:none;border:1.5px solid var(--black);transition:.15s}
+.app-button:hover{border-color:var(--gold);transform:translateY(-2px);color:#fff}
+.app-button strong{display:block;font:600 1.05rem var(--head);letter-spacing:.05em;text-transform:uppercase}
+.app-button span{display:block;margin-top:4px;color:#d8d0c0;font-size:.92rem}
+.app-button .pill{display:inline-block;margin-top:6px}
+.opt-price{color:var(--muted);font-weight:400}
+.app-intro{margin-bottom:1em}
+.app-button .pill{padding:2px 8px;border-radius:20px;font-size:.78rem;font-weight:600;background:#fff1cc;color:#7a5600}
+.bfa-form [hidden]{display:none!important}
+.preview-banner{background:#fff1cc;color:#5a4000;border-bottom:2px solid var(--gold);padding:10px 20px;text-align:center;font-size:.95rem}

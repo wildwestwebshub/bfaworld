@@ -1,9 +1,29 @@
 {
   "name": "bfaworld",
   "compatibility_date": "2025-09-01",
+  // Worker code: online forms (website forms + the BFA App at /app/), admin area with AI form helper. Everything else is the static site in ./site
+  "main": "worker/index.js",
   "assets": {
     "directory": "./site",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
-  }
+    "not_found_handling": "404-page",
+    // Website forms' pages (data/forms/*.yaml urls) also go through the Worker, for the go-live switch.
+    "run_worker_first": ["/api/*", "/admin", "/admin/*", "/app", "/app/*", "/membership-application", "/membership-application/*"]
+  },
+  // Member form submissions are kept in this Durable Object's own SQLite database.
+  "durable_objects": {
+    "bindings": [{ "name": "MEMBERS", "class_name": "MemberStore" }]
+  },
+  // Files people upload on forms (horse papers, contracts). Only admins can open them (/admin/files/...).
+  "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "bfaworld-uploads" }],
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["MemberStore"] }],
+  "vars": {
+    // Admin sign-in password, stored only as a salted PBKDF2 hash (never the password itself).
+    // To add or change a password, ask Claude: it generates a new hash line. Several admins = several lines, space-separated.
+    "ADMIN_PASSWORD_HASH": "pbkdf2$100000$2mT++hgmpPbKmcbRKyHP6Q==$As+yPSnvr2V2dYQEBa/NFLvgYKvyxwB8pb7ixZ6hDdA="
+  },
+  // Secrets (Cloudflare dashboard > Workers > bfaworld > Settings > Variables and Secrets), never in this file:
+  //   STRIPE_SECRET_KEY (BFA's Stripe), optional STRIPE_WEBHOOK_SECRET, ANTHROPIC_API_KEY (AI form helper).
+  "observability": { "enabled": true }
 }
