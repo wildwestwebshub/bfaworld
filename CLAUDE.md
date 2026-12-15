@@ -11,3 +11,5 @@
 - Contact is plain email and phone links (no form).
 - Brand colors and fonts are the CSS variables at the top of `site/assets/site.css`.
 - Hosting: Cloudflare Workers static assets via `wrangler.jsonc`, connected to this GitHub repo. Never deploy by zip or drag-and-drop.
+- Online forms: one YAML per form in `data/forms/<id>.yaml` (questions, optional `payment:` with Stripe line items and `processing_fee`). The build makes the page and `site/assets/forms/<id>.json`; the Worker in `worker/` saves submissions (Durable Object `MemberStore`) and serves the admin spreadsheet at `/admin/` (Excel download). Never rename a form id or a question `name` after people have submitted.
+- Admin passwords: salted PBKDF2 hashes in `ADMIN_PASSWORD_HASH` in `wrangler.jsonc` (space-separated, one per admin). Never put a plain password in the repo. Stripe keys are Worker secrets set in the Cloudflare dashboard (`STRIPE_SECRET_KEY`, optional `STRIPE_WEBHOOK_SECRET`, `STRIPE_CONNECTED_ACCOUNT`), never in the repo.

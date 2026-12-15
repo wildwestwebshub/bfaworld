@@ -1,0 +1,217 @@
+{
+ "id": "membership",
+ "title": "2027 Membership Applications",
+ "url": "/membership-application/",
+ "thanks_url": "/membership-application/thanks/",
+ "payment": {
+  "currency": "usd",
+  "items": [
+   {
+    "label": "2027 BFA Membership (first member of household)",
+    "cents": 12500,
+    "per_filled": null
+   },
+   {
+    "label": "Additional family member",
+    "cents": 2500,
+    "per_filled": [
+     "spouse_first_name",
+     "child1_first_name",
+     "child2_first_name"
+    ]
+   }
+  ],
+  "fee": {
+   "label": "Processing fee",
+   "percent": 0.0,
+   "fixed_cents": 0
+  }
+ },
+ "fields": [
+  {
+   "label": "Member Information",
+   "type": "heading"
+  },
+  {
+   "name": "first_name",
+   "label": "First Name",
+   "type": "text",
+   "required": true
+  },
+  {
+   "name": "last_name",
+   "label": "Last Name",
+   "type": "text",
+   "required": true
+  },
+  {
+   "name": "company",
+   "label": "Company Name",
+   "type": "text"
+  },
+  {
+   "name": "address",
+   "label": "Address",
+   "type": "text",
+   "required": true
+  },
+  {
+   "name": "city",
+   "label": "City",
+   "type": "text",
+   "required": true
+  },
+  {
+   "name": "state",
+   "label": "State",
+   "type": "text",
+   "required": true
+  },
+  {
+   "name": "zip",
+   "label": "Zip",
+   "type": "text",
+   "required": true
+  },
+  {
+   "name": "phone",
+   "label": "Phone",
+   "type": "tel",
+   "required": true
+  },
+  {
+   "name": "fax",
+   "label": "Fax",
+   "type": "tel"
+  },
+  {
+   "name": "tax_id",
+   "label": "SSN/Tax ID",
+   "type": "text",
+   "required": true,
+   "sensitive": true
+  },
+  {
+   "name": "birthdate",
+   "label": "Birthdate",
+   "type": "date",
+   "required": true
+  },
+  {
+   "name": "email",
+   "label": "E-Mail",
+   "type": "email",
+   "required": true
+  },
+  {
+   "label": "Additional Family Member",
+   "type": "heading"
+  },
+  {
+   "type": "note"
+  },
+  {
+   "label": "Spouse",
+   "type": "heading"
+  },
+  {
+   "name": "spouse_first_name",
+   "label": "Spouse First Name",
+   "type": "text"
+  },
+  {
+   "name": "spouse_last_name",
+   "label": "Spouse Last Name",
+   "type": "text"
+  },
+  {
+   "name": "spouse_tax_id",
+   "label": "Spouse SSN/Tax ID",
+   "type": "text",
+   "sensitive": true
+  },
+  {
+   "name": "spouse_birthdate",
+   "label": "Spouse Birthdate",
+   "type": "date"
+  },
+  {
+   "label": "Children",
+   "type": "heading"
+  },
+  {
+   "name": "child1_first_name",
+   "label": "Child 1 First Name",
+   "type": "text"
+  },
+  {
+   "name": "child1_last_name",
+   "label": "Child 1 Last Name",
+   "type": "text"
+  },
+  {
+   "name": "child1_tax_id",
+   "label": "Child 1 SSN/Tax ID",
+   "type": "text",
+   "sensitive": true
+  },
+  {
+   "name": "child1_birthdate",
+   "label": "Child 1 Birthdate",
+   "type": "date"
+  },
+  {
+   "name": "child2_first_name",
+   "label": "Child 2 First Name",
+   "type": "text"
+  },
+  {
+   "name": "child2_last_name",
+   "label": "Child 2 Last Name",
+   "type": "text"
+  },
+  {
+   "name": "child2_tax_id",
+   "label": "Child 2 SSN/Tax ID",
+   "type": "text",
+   "sensitive": true
+  },
+  {
+   "name": "child2_birthdate",
+   "label": "Child 2 Birthdate",
+   "type": "date"
+  },
+  {
+   "label": "Membership Terms & Fees",
+   "type": "heading"
+  },
+  {
+   "type": "note"
+  },
+  {
+   "label": "Certification",
+   "type": "heading"
+  },
+  {
+   "type": "note"
+  },
+  {
+   "name": "agree",
+   "label": "I have read and agree to the Certification above",
+   "type": "checkbox",
+   "required": true
+  },
+  {
+   "name": "signature",
+   "label": "Signature (type your full name)",
+   "type": "text",
+   "required": true
+  },
+  {
+   "name": "signed_date",
+   "label": "Date",
+   "type": "date",
+   "required": true
+  }
+ ]
+}

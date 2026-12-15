@@ -1,9 +1,24 @@
 {
   "name": "bfaworld",
   "compatibility_date": "2025-09-01",
+  // Worker code: member form submissions + admin spreadsheet. Everything else is the static site in ./site
+  "main": "worker/index.js",
   "assets": {
     "directory": "./site",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
-  }
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/admin", "/admin/*"]
+  },
+  // Member form submissions are kept in this Durable Object's own SQLite database.
+  "durable_objects": {
+    "bindings": [{ "name": "MEMBERS", "class_name": "MemberStore" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["MemberStore"] }],
+  "vars": {
+    // Admin sign-in password, stored only as a salted PBKDF2 hash (never the password itself).
+    // To add or change a password, ask Claude: it generates a new hash line. Several admins = several lines, space-separated.
+    "ADMIN_PASSWORD_HASH": "pbkdf2$100000$2mT++hgmpPbKmcbRKyHP6Q==$As+yPSnvr2V2dYQEBa/NFLvgYKvyxwB8pb7ixZ6hDdA="
+  },
+  "observability": { "enabled": true }
 }

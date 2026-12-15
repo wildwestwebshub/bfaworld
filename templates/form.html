@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block main %}
+{% include "_pagehead.html" %}
+<div class="wrap content-wrap">
+  <article class="prose">
+    {% if intro %}{{ intro|safe }}{% endif %}
+    <p class="form-error" id="form-error" hidden></p>
+    <form class="bfa-form" id="form" method="post" action="/api/forms/{{ form.id }}">
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      {% for f in form.fields %}
+      {% if f.type == "heading" %}
+      <h2 class="form-section">{{ f.label }}</h2>
+      {% elif f.type == "note" %}
+      <div class="form-note">{{ f.html|safe }}</div>
+      {% else %}
+      {% set id = "f-" ~ f.name %}
+      <div class="field{{ ' half' if f.width == 'half' }}">
+        {% if f.type in ["radio", "checkboxes"] %}
+        <fieldset>
+          <legend>{{ f.label }}{% if f.required %} <span class="req" aria-hidden="true">*</span>{% endif %}</legend>
+          {% for o in f.options %}
+          <label class="choice"><input type="{{ 'radio' if f.type == 'radio' else 'checkbox' }}" name="{{ f.name }}" value="{{ o }}"{% if f.required and f.type == 'radio' %} required{% endif %}> {{ o }}</label>
+          {% endfor %}
+        </fieldset>
+        {% elif f.type == "checkbox" %}
+        <label class="choice"><input type="checkbox" name="{{ f.name }}" value="Yes"{% if f.required %} required{% endif %}> {{ f.label }}{% if f.required %} <span class="req" aria-hidden="true">*</span>{% endif %}</label>
+        {% else %}
+        <label for="{{ id }}">{{ f.label }}{% if f.required %} <span class="req" aria-hidden="true">*</span>{% endif %}</label>
+        {% if f.type == "textarea" %}
+        <textarea id="{{ id }}" name="{{ f.name }}" rows="4"{% if f.required %} required{% endif %}></textarea>
+        {% elif f.type == "select" %}
+        <select id="{{ id }}" name="{{ f.name }}"{% if f.required %} required{% endif %}>
+          <option value="">Choose…</option>
+          {% for o in f.options %}<option>{{ o }}</option>{% endfor %}
+        </select>
+        {% else %}
+        <input id="{{ id }}" name="{{ f.name }}" type="{{ f.type }}"{% if f.autocomplete %} autocomplete="{{ f.autocomplete }}"{% endif %}{% if f.required %} required{% endif %}>
+        {% endif %}
+        {% endif %}
+        {% if f.help %}<p class="help">{{ f.help }}</p>{% endif %}
+      </div>
+      {% endif %}
+      {% endfor %}
+      {% if payment %}
+      <div class="pay-summary" id="pay-summary" aria-live="polite">
+        <h2 class="form-section">Payment</h2>
+        <table><tbody id="pay-lines"></tbody><tfoot><tr><th>Total</th><td id="pay-total"></td></tr></tfoot></table>
+        <p class="small">You'll pay securely by card with Stripe on the next screen.</p>
+      </div>
+      {% endif %}
+      <p class="small"><span class="req">*</span> Required</p>
+      <button class="btn btn-cta" type="submit">{{ form.submit_label or "Submit" }}</button>
+    </form>
+    <script>
+    (function(){var q=new URLSearchParams(location.search),m=q.get('missing'),e=document.getElementById('form-error');if(m){e.textContent='Please fill in: '+m;e.hidden=false;}if(q.get('payment')==='cancelled'){e.textContent='Payment was cancelled, so your form was not finished. Please submit it again to pay.';e.hidden=false;}
+    var f=document.getElementById('form');
+    {% if payment %}var P={{ payment|tojson }};
+    function money(c){return '$'+(c/100).toFixed(2)}
+    function calc(){var lines=[],sub=0;P.items.forEach(function(i){var n=1;if(i.per_filled){n=i.per_filled.filter(function(k){var e=f.elements[k];return e&&e.value.trim()}).length}
+      if(n>0){lines.push([i.label+(n>1?' × '+n:''),i.cents*n]);sub+=i.cents*n}});
+      var fee=Math.round(sub*P.fee.percent/100)+P.fee.fixed_cents;if(fee>0)lines.push([P.fee.label,fee]);
+      document.getElementById('pay-lines').innerHTML=lines.map(function(l){return '<tr><th>'+l[0]+'</th><td>'+money(l[1])+'</td></tr>'}).join('');
+      document.getElementById('pay-total').textContent=money(sub+fee)}
+    f.addEventListener('input',calc);calc();{% endif %}
+    f.addEventListener('submit',function(){var b=this.querySelector('button[type=submit]');b.disabled=true;b.textContent='Sending…';});})();
+    </script>
+  </article>
+</div>
+{% endblock %}

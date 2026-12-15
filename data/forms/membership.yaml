@@ -1,0 +1,77 @@
+# Online BFA Membership Application. Questions copied from the 2027 BFA Membership Application PDF.
+# Each form in data/forms/ becomes a page at `url`; submissions are saved for admins at /admin/ (spreadsheet + Excel download).
+# The file name (without .yaml) is the form's id: don't rename it once people have submitted.
+# Field types: text, email, tel, date, number, textarea, select, radio, checkboxes, checkbox, heading, note.
+# Each question's `name` is its column key in the spreadsheet: don't change a name once members have submitted.
+url: /membership-application/
+title: 2027 Membership Application
+admin_title: 2027 Membership Applications
+lead: Barrel Futurities of America, Inc.
+description: Apply for 2027 BFA membership online.
+intro: |
+  **Membership fee: $125.00** for the first member of a household. Additional family members (spouse and/or children 18 yrs and under living at home) are **$25.00 each**.
+submit_label: Continue to payment
+# Payment (Stripe Checkout). Amounts in dollars. The Worker recalculates the total itself, so it can't be changed in the browser.
+payment:
+  items:
+    - {label: 2027 BFA Membership (first member of household), amount: 125}
+    - {label: Additional family member, amount: 25, per_filled: [spouse_first_name, child1_first_name, child2_first_name]}
+  # Processing fee added on top of every payment. Set by Kate.
+  processing_fee: {label: Processing fee, percent: 0, fixed: 0}
+thanks_title: Application received
+thanks_text: |
+  Thank you! Your 2027 BFA membership application has been received.
+
+  Questions? Call the BFA office at (918) 774-3522 or (479) 551-3401.
+fields:
+  - {type: heading, label: Member Information}
+  - {name: first_name, label: First Name, required: true, width: half, autocomplete: given-name}
+  - {name: last_name, label: Last Name, required: true, width: half, autocomplete: family-name}
+  - {name: company, label: Company Name, autocomplete: organization}
+  - {name: address, label: Address, required: true, autocomplete: street-address}
+  - {name: city, label: City, required: true, width: half, autocomplete: address-level2}
+  - {name: state, label: State, required: true, width: half, autocomplete: address-level1}
+  - {name: zip, label: Zip, required: true, width: half, autocomplete: postal-code}
+  - {name: phone, label: Phone, type: tel, required: true, width: half, autocomplete: tel}
+  - {name: fax, label: Fax, type: tel, width: half}
+  - {name: tax_id, label: SSN/Tax ID, required: true, width: half, sensitive: true}
+  - {name: birthdate, label: Birthdate, type: date, required: true, width: half, autocomplete: bday}
+  - {name: email, label: E-Mail, type: email, required: true, autocomplete: email}
+
+  - {type: heading, label: Additional Family Member}
+  - {type: note, text: "Spouse and/or Children 18 yrs and under living at home: **$25.00 each**. Leave blank if none."}
+  - {type: heading, label: Spouse}
+  - {name: spouse_first_name, label: Spouse First Name, width: half}
+  - {name: spouse_last_name, label: Spouse Last Name, width: half}
+  - {name: spouse_tax_id, label: Spouse SSN/Tax ID, width: half, sensitive: true}
+  - {name: spouse_birthdate, label: Spouse Birthdate, type: date, width: half}
+  - {type: heading, label: Children}
+  - {name: child1_first_name, label: Child 1 First Name, width: half}
+  - {name: child1_last_name, label: Child 1 Last Name, width: half}
+  - {name: child1_tax_id, label: Child 1 SSN/Tax ID, width: half, sensitive: true}
+  - {name: child1_birthdate, label: Child 1 Birthdate, type: date, width: half}
+  - {name: child2_first_name, label: Child 2 First Name, width: half}
+  - {name: child2_last_name, label: Child 2 Last Name, width: half}
+  - {name: child2_tax_id, label: Child 2 SSN/Tax ID, width: half, sensitive: true}
+  - {name: child2_birthdate, label: Child 2 Birthdate, type: date, width: half}
+
+  - {type: heading, label: Membership Terms & Fees}
+  - type: note
+    text: >-
+      Membership Fees are $125.00 for the first member of a household. Fees for additional family members (spouse and/or children 18 yrs and under living
+      at home) are $25/person. Membership is not retroactive. You must submit a completed membership application and fee prior to receiving BFA points
+      or participating at the BFA World Championship Futurity.
+
+  - {type: heading, label: Certification}
+  - type: note
+    text: >-
+      I hereby request membership with Barrel Futurities of America, Inc. I hereby agree to become familiar with all of its rules and regulations and they I will
+      abide by and be bound by them. I further agree to release and hold harmless Barrel Futurities of America, Inc., arena owners, event promoters,
+      sponsors, and any person connected with Barrel Futurities of America, Inc. produced and endorsed events from losses, damages, or injury to me, my
+      equipment, and/or my animals resulting in my attendance or participation in any Barrel Futurities of America, Inc. produced or endorsed event.
+      I agree that Barrel Futurities of America, Inc., assumes no liability if I have not read these conditions and having not read these conditions, I am still held
+      to their contents. I further agree that if any dispute should arise involving Barrel Futurities of America, Inc., the proper venue shall be Cleveland County,
+      in the State of Oklahoma.
+  - {name: agree, label: I have read and agree to the Certification above, type: checkbox, required: true}
+  - {name: signature, label: "Signature (type your full name)", required: true, width: half, autocomplete: name}
+  - {name: signed_date, label: Date, type: date, required: true, width: half}
