@@ -597,3 +597,16 @@ h3{font-size:1.25rem}
 .prose .pay-summary table{display:table;min-width:0;width:100%;table-layout:auto}
 .prose .pay-summary tbody th{background:#fff;color:var(--ink);font:400 1rem/1.35 var(--body);letter-spacing:0;text-transform:none;white-space:normal}
 .prose .pay-summary tfoot th,.prose .pay-summary tfoot td{background:var(--black);color:var(--gold-lt);font:600 1.1rem var(--head)}
+/* BFA App (/app/): online forms built in the admin area */
+.app-menu section{margin:0 0 2em}
+.app-menu h2{font-size:1.4rem;border-bottom:2px solid var(--gold);padding-bottom:6px}
+.app-buttons{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.app-button{display:block;padding:16px 18px;border-radius:8px;background:var(--black);color:var(--gold-lt);text-decoration:none;border:1.5px solid var(--black);transition:.15s}
+.app-button:hover{border-color:var(--gold);transform:translateY(-2px);color:#fff}
+.app-button strong{display:block;font:600 1.05rem var(--head);letter-spacing:.05em;text-transform:uppercase}
+.app-button span{display:block;margin-top:4px;color:#d8d0c0;font-size:.92rem}
+.app-button .pill{display:inline-block;margin-top:6px}
+.opt-price{color:var(--muted);font-weight:400}
+.app-intro{margin-bottom:1em}
+.app-button .pill{padding:2px 8px;border-radius:20px;font-size:.78rem;font-weight:600;background:#fff1cc;color:#7a5600}
+.bfa-form [hidden]{display:none!important}

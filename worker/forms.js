@@ -1,29 +1,53 @@
 // Online forms: POST /api/forms/<id> saves a submission; if the form takes payment, sends the person to Stripe.
-// Form definitions are built from data/forms/<id>.yaml into /assets/forms/<id>.json.
+// Two kinds of forms share this code:
+//  - site forms built from data/forms/<id>.yaml into /assets/forms/<id>.json (e.g. membership)
+//  - forms built in the admin area and stored in the database, shown at /app/<id>/ (appforms.js)
 import { store } from "./store.js";
 import { redirect } from "./util.js";
 import { priceLines, createCheckout, getCheckout, verifyWebhook } from "./stripe.js";
+import { loadAppForm, isClosed } from "./appforms.js";
 
 export async function loadForm(env, req, id) {
   if (!/^[a-z0-9-]+$/.test(id)) return null;
   const r = await env.ASSETS.fetch(new URL(`/assets/forms/${id}.json`, req.url));
-  return r.ok ? r.json() : null;
+  if (r.ok && (r.headers.get("Content-Type") || "").includes("json")) return { ...(await r.json()), source: "site" };
+  return loadAppForm(env, id);
 }
 export async function listForms(env, req) {
   const r = await env.ASSETS.fetch(new URL("/assets/forms/index.json", req.url));
-  return r.ok ? r.json() : [];
+  return r.ok && (r.headers.get("Content-Type") || "").includes("json") ? r.json() : [];
 }
 export const inputs = form => form.fields.filter(f => f.name && !["heading", "note"].includes(f.type));
+
+// The processing fee actually charged: the owner's setting on /admin/payments/ wins; otherwise the form's own.
+export async function currentFee(env, form) {
+  const s = await store(env).getSetting("payments");
+  const fee = s?.fee || form.payment?.fee || { label: "Processing fee", percent: 0, fixed_cents: 0 };
+  return s?.card?.percent ? { ...fee, card: s.card } : fee;
+}
 
 export async function submit(req, env, id) {
   const form = await loadForm(env, req, id);
   if (!form) return new Response("Form not found", { status: 404 });
+  if (form.closes_on && isClosed(form)) return redirect(form.url);
   const fd = await req.formData();
   if (fd.get("website")) return redirect(form.thanks_url); // spam trap: hidden field people never fill in
-  const data = {}, missing = [];
+  const data = {}, multi = {}, missing = [];
+  const shown = f => { // questions hidden by "show_if" don't count
+    if (!f.show_if) return true;
+    const v = f.show_if.field in multi ? multi[f.show_if.field] : [data[f.show_if.field]];
+    return v.some(x => f.show_if.equals.includes(x));
+  };
   for (const f of inputs(form)) {
-    let v = f.type === "checkboxes" ? fd.getAll(f.name).map(s => String(s).trim()).filter(Boolean).join(", ")
-                                   : String(fd.get(f.name) ?? "").trim();
+    if (!shown(f)) { data[f.name] = ""; continue; }
+    let v;
+    if (f.type === "checkboxes") {
+      const picked = fd.getAll(f.name).map(s => String(s).trim()).filter(s => (f.options || []).includes(s));
+      multi[f.name] = picked;
+      v = picked.join(", ");
+    } else v = String(fd.get(f.name) ?? "").trim();
+    if (f.type === "quantity") { const n = Math.floor(Number(v)); v = Number.isFinite(n) && n > 0 ? String(Math.min(n, f.max || 50)) : ""; }
+    if ((f.type === "select" || f.type === "radio") && v && f.options && !f.options.includes(v)) v = "";
     v = v.slice(0, f.type === "textarea" ? 5000 : 500);
     if (f.required && !v) missing.push(f.label);
     data[f.name] = v;
@@ -35,11 +59,15 @@ export async function submit(req, env, id) {
     await s.add(form.id, data);
     return redirect(form.thanks_url);
   }
-  const price = priceLines(form.payment, data);
-  const subId = await s.add(form.id, data, { status: "awaiting payment", amount_cents: price.total });
-  if (!env.STRIPE_SECRET_KEY) return redirect(form.thanks_url); // Stripe not connected yet: keep the application, office collects payment
-  const email = inputs(form).find(f => f.type === "email") && data[inputs(form).find(f => f.type === "email").name];
-  const session = await createCheckout(env, { form, id: subId, data, price, origin: new URL(req.url).origin, email });
+  const price = priceLines(form, data, multi, await currentFee(env, form));
+  if (price.subtotal <= 0) { // nothing chosen that costs money
+    await s.add(form.id, data, { status: "no charge", amount_cents: 0 });
+    return redirect(form.thanks_url);
+  }
+  const subId = await s.add(form.id, data, { status: "awaiting payment", amount_cents: price.total, fee_cents: price.fee });
+  if (!env.STRIPE_SECRET_KEY) return redirect(form.thanks_url); // Stripe not connected yet: keep the form, office collects payment
+  const emailField = inputs(form).find(f => f.type === "email");
+  const session = await createCheckout(env, { form, id: subId, data, price, origin: new URL(req.url).origin, email: emailField && data[emailField.name] });
   await s.setStripeSession(subId, session.id);
   return redirect(session.url);
 }

@@ -246,7 +246,7 @@ def nav_for(url):
 def write(url, template, lastmod=None, **ctx):
     ctx.setdefault("title", "")
     ctx.setdefault("eyebrow", site["tagline"])
-    out = env.get_template(template).render(url=url, nav=nav_for(url), **ctx)
+    out = env.get_template(template).render(url=ctx.pop("url_override", url), nav=nav_for(url), **ctx)
     out = re.sub(r"\n\s*\n+", "\n", out)
     path = SITE / ("404.html" if url == "/404" else url.strip("/") + "/index.html")
     if url == "/":
@@ -405,6 +405,20 @@ for fp in sorted((ROOT / "data/forms").glob("*.yaml")):
     forms_index.append({"id": mf["id"], "title": mf.get("admin_title", mf["title"]), "url": mf["url"]})
 if (SITE / "assets/forms").exists():
     (SITE / "assets/forms/index.json").write_text(json.dumps(forms_index, indent=1))
+
+# Starter copies of old JotForm forms (data/app-starters/*.json): offered on the admin "New form" page.
+(SITE / "assets/app-starters").mkdir(parents=True, exist_ok=True)
+starters = []
+for fp in sorted((ROOT / "data/app-starters").glob("*.json")):
+    d = json.loads(fp.read_text())
+    (SITE / f"assets/app-starters/{fp.name}").write_text(json.dumps(d, indent=1))
+    starters.append({"id": fp.stem, "title": d["title"], "note": d.get("_source", "")})
+(SITE / "assets/app-starters/index.json").write_text(json.dumps(starters, indent=1))
+
+# BFA App pages (/app/...) are made by the Worker from forms built in the admin area. This shell gives them the site's
+# header and footer; it isn't a real page, so it stays out of the sitemap.
+write("/app/_shell/", "app_shell.html", title="__TITLE__", description="__DESCRIPTION__", url_override="__URL__")
+pages_out.pop()
 
 write("/404", "404.html", title="Page not found")
 

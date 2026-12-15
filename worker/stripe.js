@@ -4,16 +4,32 @@
 import { enc, hmac, hex, sameBytes } from "./util.js";
 
 // Works out the price on the server from the form's payment settings (never trusts the browser).
-export function priceLines(pay, data) {
+// form.payment.items: fixed amounts (optionally once per filled-in field, e.g. family members);
+// fields with price_cents (tick box, or quantity x price) or option_cents (priced choices).
+export function priceLines(form, data, multi = {}, fee = form.payment?.fee) {
   const lines = [];
   let sub = 0;
-  for (const i of pay.items) {
+  const add = (label, cents, qty = 1) => { if (cents > 0 && qty > 0) { lines.push({ label, cents, qty }); sub += cents * qty; } };
+  for (const i of form.payment?.items || []) {
     const n = i.per_filled ? i.per_filled.filter(k => String(data[k] || "").trim()).length : 1;
-    if (n > 0) { lines.push({ label: i.label, cents: i.cents, qty: n }); sub += i.cents * n; }
+    add(i.label, i.cents, n);
   }
-  const fee = Math.round(sub * (pay.fee?.percent || 0) / 100) + (pay.fee?.fixed_cents || 0);
-  if (fee > 0) lines.push({ label: pay.fee.label, cents: fee, qty: 1, isFee: true });
-  return { lines, total: sub + fee, fee };
+  for (const f of form.fields) {
+    const v = data[f.name];
+    if (!f.name || !v) continue;
+    if (f.type === "checkbox" && f.price_cents) add(f.label, f.price_cents);
+    if (f.type === "quantity" && f.price_cents) add(f.label, f.price_cents, Number(v) || 0);
+    if (f.option_cents) {
+      const picked = f.type === "checkboxes" ? (multi[f.name] || []) : [v];
+      for (const p of picked) if (f.option_cents[p]) add(`${f.label}: ${p}`, f.option_cents[p]);
+    }
+  }
+  const feeCents = sub > 0 ? Math.round(sub * (fee?.percent || 0) / 100) + (fee?.fixed_cents || 0) : 0;
+  if (feeCents > 0) lines.push({ label: fee.label || "Processing fee", cents: feeCents, qty: 1, isFee: true });
+  // Optional card/convenience fee (percent of the entry fees), kept by BFA; separate from the processing fee.
+  const cardCents = sub > 0 && fee?.card?.percent ? Math.round(sub * fee.card.percent / 100) : 0;
+  if (cardCents > 0) lines.push({ label: fee.card.label || "Convenience fee", cents: cardCents, qty: 1 });
+  return { lines, subtotal: sub, total: sub + feeCents + cardCents, fee: feeCents };
 }
 
 async function api(env, path, params, method = "POST") {
@@ -35,14 +51,15 @@ export async function createCheckout(env, { form, id, data, price, origin, email
     client_reference_id: `${form.id}:${id}`,
     "metadata[form]": form.id, "metadata[submission]": String(id),
     "payment_intent_data[metadata][form]": form.id, "payment_intent_data[metadata][submission]": String(id),
-    "payment_intent_data[description]": `${form.title} #${id}`,
+    "payment_intent_data[description]": `${form.title} #${id}`.slice(0, 900),
+    "metadata[processing_fee_cents]": String(price.fee),
   };
   if (email) p.customer_email = email;
   price.lines.forEach((l, i) => {
     p[`line_items[${i}][quantity]`] = String(l.qty);
     p[`line_items[${i}][price_data][currency]`] = form.payment.currency || "usd";
     p[`line_items[${i}][price_data][unit_amount]`] = String(l.cents);
-    p[`line_items[${i}][price_data][product_data][name]`] = l.label;
+    p[`line_items[${i}][price_data][product_data][name]`] = l.label.slice(0, 250);
   });
   if (env.STRIPE_CONNECTED_ACCOUNT && price.fee > 0) p["payment_intent_data[application_fee_amount]"] = String(price.fee);
   return api(env, "checkout/sessions", p);
