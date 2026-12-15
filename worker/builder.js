@@ -25,10 +25,10 @@ function editorPage(row, chat, who, hasKey) {
   const id = row.id;
   return page(`Edit: ${row.draft.title}`, `<p class="crumbs"><a href="/admin/">Forms</a> /</p>
 <h1>${esc(row.draft.title)}</h1>
-<p class="admin-sub">${row.live ? `Live at <a href="/app/${esc(id)}/" target="_blank">bfaworld.com/app/${esc(id)}/</a>` : "Draft: not on the website yet."}
+<p class="admin-sub">${row.live ? `Published at <a href="/app/${esc(id)}/" target="_blank">bfaworld.com/app/${esc(id)}/</a>` : "Draft: not on the website yet."}
 ${row.live && JSON.stringify(row.live) !== JSON.stringify(row.draft) ? ` <span class="pill wait">You have changes that aren't published yet</span>` : ""}</p>
 <div class="admin-actions">
-<form method="post" action="/admin/build/${esc(id)}/publish"><button class="btn btn-cta">${row.live ? "Publish changes" : "Publish"}</button></form>
+${row.live && JSON.stringify(row.live) === JSON.stringify(row.draft) ? `<button class="btn btn-light" disabled>Published, no changes</button>` : `<form method="post" action="/admin/build/${esc(id)}/publish"><button class="btn btn-cta">${row.live ? "Publish changes" : "Publish"}</button></form>`}
 ${row.live ? `<form method="post" action="/admin/build/${esc(id)}/unpublish" onsubmit="return confirm('Take this form off the website? Submissions are kept.')"><button class="btn btn-light">Unpublish</button></form>` : ""}
 <a class="btn btn-light" href="/admin/forms/${esc(id)}/">Submissions</a>
 <form method="post" action="/admin/build/${esc(id)}/archive" onsubmit="return confirm('Archive this form? It leaves the website and this list. Submissions are kept.')"><button class="btn btn-light">Archive</button></form>

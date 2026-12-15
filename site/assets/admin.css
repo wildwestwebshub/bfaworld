@@ -65,3 +65,7 @@ form.inline{display:inline;margin:0 4px 0 0}
 .hand{max-width:none}.hand summary{cursor:pointer;color:var(--gold-lt);font-weight:600}
 .hand textarea{font:13px/1.45 ui-monospace,monospace;min-height:340px}
 .spec{white-space:pre-wrap;font-size:.8rem;color:#c7d0e0;margin-top:14px}
+.admin-card .pill{display:inline-block;margin-right:6px}
+.admin-note{background:#1c2a52;border:1px solid rgba(217,173,85,.45);padding:10px 14px;border-radius:6px;color:#eef2f8}.admin-note a,.admin-ok a{color:var(--gold-lt)}
+.btn[disabled]{opacity:.6;cursor:default}
+@media (max-width:640px){.admin-who{display:none}.admin-nav{gap:10px;margin-left:4px}.admin-bar img{width:64px;height:auto}.admin-bar .admin-title{display:none}}

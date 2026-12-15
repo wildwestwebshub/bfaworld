@@ -56,15 +56,17 @@ async function adminForm(env, req, id) {
   return row ? runtime(id, row.live || row.draft) : null;
 }
 
-function homePage(forms, counts, who) {
+function homePage(forms, counts, who, live) {
   const n = Object.fromEntries(counts.map(c => [c.form, c]));
   const stat = id => `${n[id]?.n || 0} submissions${n[id]?.paid ? ` · ${n[id].paid} paid` : ""}`;
   const card = f => `<div class="admin-card">
 <strong>${esc(f.title)}</strong>
-<span>${f.kind === "site" ? "Website form" : f.link ? "Menu link" : f.live ? (f.changed ? `<span class="pill wait">Live, unpublished changes</span>` : `<span class="pill ok">Live</span>`) : `<span class="pill wait">Draft</span>`}${f.section ? ` · ${esc(f.section)}` : ""}</span>
+<span>${f.kind === "site" ? "Website form" : f.link ? "Menu link" : f.live ? (f.changed ? `<span class="pill wait">Published, with unpublished changes</span>` : `<span class="pill ok">Published</span>`) : `<span class="pill wait">Draft</span>`}${f.section ? ` ${esc(f.section)}` : ""}</span>
 ${f.link ? "" : `<span>${stat(f.id)}</span>`}
 <span class="admin-card-links">${f.link ? "" : `<a href="/admin/forms/${esc(f.id)}/">Submissions</a>`}${f.kind === "app" ? `<a href="/admin/build/${esc(f.id)}/">Edit</a>` : ""}${f.kind === "site" || f.live ? `<a href="${esc(f.url)}" target="_blank">Open</a>` : ""}</span></div>`;
   return page("Admin", `<h1>Forms</h1>
+${live ? `<p class="admin-ok">Online forms are <strong>on</strong>: the public can use published forms.</p>`
+  : `<p class="admin-note">Online forms are <strong>off</strong> for the public right now. Published forms are only visible to signed-in admins, with a Preview banner, so you can test them.${who.owner ? ` Turn them on under <a href="/admin/payments/">Payments</a>.` : " Kate turns them on when everything is ready."}</p>`}
 <div class="admin-actions"><a class="btn btn-cta" href="/admin/build/new">+ New form</a><a class="btn btn-light" href="/app/" target="_blank">See the BFA App page</a></div>
 <h2 class="admin-h2">BFA App forms</h2>
 <div class="admin-cards">${forms.app.map(card).join("") || "<p>No forms yet. Click New form to make one with the AI helper.</p>"}</div>
@@ -219,7 +221,7 @@ export async function admin(req, env, path) {
     return new Response(obj.body, { headers: { "Content-Type": obj.httpMetadata?.contentType || "application/octet-stream",
       "Content-Disposition": `inline; filename="${name.replace(/["\\\r\n]/g, "_")}"`, "X-Content-Type-Options": "nosniff", ...NOINDEX } });
   }
-  if (path === "/admin/") return html(homePage(await adminForms(env, req), await store(env).counts(), who));
+  if (path === "/admin/") return html(homePage(await adminForms(env, req), await store(env).counts(), who, await formsLive(env)));
   if (path.startsWith("/admin/build/")) {
     const r = await builder(req, env, path, who);
     if (r) return r;
