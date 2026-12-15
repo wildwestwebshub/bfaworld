@@ -610,3 +610,4 @@ h3{font-size:1.25rem}
 .app-intro{margin-bottom:1em}
 .app-button .pill{padding:2px 8px;border-radius:20px;font-size:.78rem;font-weight:600;background:#fff1cc;color:#7a5600}
 .bfa-form [hidden]{display:none!important}
+.preview-banner{background:#fff1cc;color:#5a4000;border-bottom:2px solid var(--gold);padding:10px 20px;text-align:center;font-size:.95rem}

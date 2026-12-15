@@ -4,6 +4,10 @@
   var q = new URLSearchParams(location.search), e = document.getElementById('form-error'), f = document.getElementById('form');
   if (!f) return;
   if (q.get('missing')) { e.textContent = 'Please fill in: ' + q.get('missing'); e.hidden = false; }
+  if (q.get('badfile')) { e.textContent = 'This file is too big or not a photo/PDF (max 10 MB): ' + q.get('badfile'); e.hidden = false; }
+  f.querySelectorAll('input[type=file]').forEach(function (i) {
+    i.addEventListener('change', function () { var x = i.files[0]; i.setCustomValidity(x && x.size > 10485760 ? 'This file is bigger than 10 MB.' : ''); i.reportValidity(); });
+  });
   if (q.get('payment') === 'cancelled') { e.textContent = 'Payment was cancelled, so your form was not finished. Please submit it again to pay.'; e.hidden = false; }
   // "show_if": show a question only after a certain answer. Hidden questions are switched off, so they aren't sent or required.
   var deps = f.querySelectorAll('[data-show-field]');

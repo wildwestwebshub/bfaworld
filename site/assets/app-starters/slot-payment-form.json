@@ -1,5 +1,5 @@
 {
- "_source": "Copied 2026-12-15 from BFA's JotForm 'Slot Payment Form' (form 260275386006153). Not copied: the two file uploads (slot contract, horse papers) and JotForm's own fee calculations (the site adds the processing fee itself).",
+ "_source": "Copied 2026-12-15 from BFA's JotForm 'Slot Payment Form' (form 260275386006153). Not copied: the 'Slot Contract Upload' box (hidden on JotForm; its show rule isn't visible publicly) and JotForm's own fee calculations (the site adds the processing and convenience fees itself).",
  "title": "2026 Slot Payment Form",
  "section": "$uper$takes & Freshman's Slot Races",
  "lead": "Payment Submission Form - For $uper$takes or Freshmen",
@@ -111,6 +111,11 @@
    "name": "horse_name",
    "label": "Horse Name (if available)",
    "help": "Horse must be named prior to Oct 1 at 3 pm CST."
+  },
+  {
+   "type": "file",
+   "name": "horse_papers",
+   "label": "Upload Horse Papers (if available)"
   },
   {
    "type": "text",

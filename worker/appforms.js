@@ -6,7 +6,10 @@ import { esc, html, money } from "./util.js";
 // Processing fee added to every paid form, unless the owner changes it on /admin/payments/ (Kate, 2026-12-15: flat $7).
 export const DEFAULT_FEE = { label: "Processing fee", percent: 0, fixed_cents: 700 };
 
-export const FIELD_TYPES = ["text", "email", "tel", "date", "number", "quantity", "textarea", "select", "radio", "checkboxes", "checkbox", "heading", "note"];
+// Convenience fee for card costs (Kate, 2026-12-15: 5% like JotForm), kept by BFA; changeable on /admin/payments/.
+export const DEFAULT_CARD_FEE = { label: "Convenience fee (5%)", percent: 5 };
+
+export const FIELD_TYPES = ["text", "email", "tel", "date", "number", "quantity", "textarea", "select", "radio", "checkboxes", "checkbox", "file", "heading", "note"];
 const INPUT_TYPES = FIELD_TYPES.filter(t => !["heading", "note"].includes(t));
 
 // The form format, shown to the AI helper and in the "edit by hand" box.
@@ -31,6 +34,7 @@ Types:
   select (dropdown), radio (pick one), checkboxes (pick any): need "options": ["A", "B"] or, to charge for a choice,
       "options": [ { "label": "Open 4D", "price": 50 }, { "label": "Youth", "price": 25 } ]  (price in dollars)
   checkbox: one tick box (e.g. "I agree"). Add "price": 25 to charge when ticked.
+  file: an upload box (photo or PDF, up to 10 MB), e.g. horse papers, Coggins, a signed contract.
   quantity: a number box that charges "price" (dollars) for each one, e.g. stalls. Optional "max": 20.
   heading: section title, only "label".  note: text block, only "text" (Markdown).
 Show a question only after a certain answer: add "show_if": { "field": "other_question_name", "equals": ["Answer A", "Answer B"] }
@@ -197,6 +201,7 @@ function fieldHtml(f) {
     const label = `<label for="${id}">${esc(f.label)}${f.type === "quantity" ? priceTag(f.price).replace(")", " each)") : ""}${req(f)}</label>`;
     if (f.type === "textarea") inner = `${label}<textarea id="${id}" name="${esc(f.name)}" rows="4"${r}></textarea>`;
     else if (f.type === "select") inner = `${label}<select id="${id}" name="${esc(f.name)}"${r}><option value="">Choose…</option>${f.options.map(o => `<option value="${esc(optLabel(o))}">${esc(optLabel(o))}${o.price ? ` (${money(cents(o.price))})` : ""}</option>`).join("")}</select>`;
+    else if (f.type === "file") inner = `${label}<input id="${id}" name="${esc(f.name)}" type="file" accept=".pdf,.jpg,.jpeg,.png,.heic,.heif,.webp,.doc,.docx,application/pdf,image/*"${r}><p class="help">Photo or PDF, up to 10 MB.</p>`;
     else if (f.type === "quantity") inner = `${label}<input id="${id}" name="${esc(f.name)}" type="number" inputmode="numeric" min="0" max="${f.max || 50}" step="1" value="0"${r}>`;
     else inner = `${label}<input id="${id}" name="${esc(f.name)}" type="${esc(f.type)}"${r}>`;
   }
@@ -214,7 +219,7 @@ export function formHtml(id, def, { preview = false } = {}) {
   if (closed && !preview) return out + `<div class="notice"><strong>This form closed on ${esc(new Date(def.closes_on + "T12:00:00").toLocaleDateString("en-US", { dateStyle: "long" }))}.</strong> Questions? Call the BFA office at (918) 774-3522.</div>`;
   const P = rt.payment && { items: rt.payment.items, fee: "__FEE__", fields: rt.fields.filter(f => f.price_cents || f.option_cents).map(f => ({ name: f.name, type: f.type, label: f.label, c: f.price_cents || 0, oc: f.option_cents || null })) };
   out += `<p class="form-error" id="form-error" hidden></p>
-<form class="bfa-form" id="form" method="post" action="${preview ? "#" : `/api/forms/${esc(id)}`}"${preview ? ' onsubmit="return false"' : ""}>
+<form class="bfa-form" id="form" method="post" enctype="multipart/form-data" action="${preview ? "#" : `/api/forms/${esc(id)}`}"${preview ? ' onsubmit="return false"' : ""}>
 <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
 ${def.fields.map(fieldHtml).join("\n")}
 ${P ? `<div class="pay-summary" id="pay-summary" aria-live="polite"><h2 class="form-section">Payment</h2>

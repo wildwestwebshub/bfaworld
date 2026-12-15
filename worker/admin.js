@@ -3,7 +3,8 @@
 import { store } from "./store.js";
 import { isAdmin, login, signInCookie, signOutCookie, hashPassword } from "./auth.js";
 import { listForms, inputs } from "./forms.js";
-import { runtime, DEFAULT_FEE } from "./appforms.js";
+import { runtime, DEFAULT_FEE, DEFAULT_CARD_FEE } from "./appforms.js";
+import { formsLive } from "./golive.js";
 import { builder } from "./builder.js";
 import { esc, html, redirect, sameOrigin, money, NOINDEX } from "./util.js";
 
@@ -26,12 +27,15 @@ function loginPage(msg = "") {
 <p class="small">Need access? Ask Kate.</p></form>`);
 }
 function columns(form, rows) {
-  const cols = inputs(form).map(f => ({ name: f.name, label: f.label, sensitive: !!f.sensitive }));
+  const cols = inputs(form).map(f => ({ name: f.name, label: f.label, sensitive: !!f.sensitive, file: f.type === "file" }));
   const known = new Set(cols.map(c => c.name));
   for (const r of rows) for (const k of Object.keys(r.data)) if (!known.has(k)) { known.add(k); cols.push({ name: k, label: k }); }
   return cols; // questions removed from the form later still show, so no answers are lost
 }
 // SSN/Tax ID: only the last 4 digits on screen. The full number is only in the Excel download.
+// Uploaded files are stored as "key|original name"; admins open them through /admin/files/<key>.
+const fileParts = v => { const i = String(v || "").indexOf("|"); return i > 0 ? [v.slice(0, i), v.slice(i + 1)] : null; };
+const fileUrl = key => "/admin/files/" + key.split("/").map(encodeURIComponent).join("/");
 const mask = v => (v ? "•••-••-" + String(v).replace(/\D/g, "").slice(-4) : "");
 export const when = iso => iso ? new Date(iso).toLocaleString("en-US", { timeZone: "America/Chicago", dateStyle: "medium", timeStyle: "short" }) : "";
 
@@ -74,7 +78,8 @@ function tablePage(form, rows, who) {
     ...cols.map((c, i) => `<th data-k="${i + 1 + extra.length}">${esc(c.label)}</th>`), "<th></th>"].join("");
   const body = rows.map(r => `<tr><td data-v="${esc(r.created_at)}">${esc(when(r.created_at))}</td>` +
     (pay ? `<td><span class="pill ${r.status === "paid" ? "ok" : "wait"}">${esc(r.status)}</span></td><td data-v="${String(r.amount_cents || 0).padStart(9, "0")}">${money(r.amount_cents)}</td>` : "") +
-    cols.map(c => `<td>${esc(c.sensitive ? mask(r.data[c.name]) : r.data[c.name])}</td>`).join("") +
+    cols.map(c => { const fp = c.file && fileParts(r.data[c.name]);
+      return fp ? `<td><a href="${esc(fileUrl(fp[0]))}" target="_blank">${esc(fp[1])}</a></td>` : `<td>${esc(c.sensitive ? mask(r.data[c.name]) : r.data[c.name])}</td>`; }).join("") +
     `<td>${who.owner ? `<form method="post" action="/admin/forms/${esc(form.id)}/delete" onsubmit="return confirm('Delete this submission? This cannot be undone.')">` +
     `<input type="hidden" name="id" value="${r.id}"><button class="admin-del">Delete</button></form>` : ""}</td></tr>`).join("");
   const paidCount = rows.filter(r => r.status === "paid").length;
@@ -94,13 +99,13 @@ const v=r=>{const c=r.cells[k];return c?(c.dataset.v||c.textContent.trim().toLow
 [...tb.rows].sort((a,b)=>v(a).localeCompare(v(b),undefined,{numeric:true})*(dir==='asc'?1:-1)).forEach(r=>tb.appendChild(r))});
 </script>`, who);
 }
-function csv(form, rows) {
+function csv(form, rows, origin) {
   const cols = columns(form, rows);
   const pay = !!form.payment;
   const cell = v => { v = String(v ?? ""); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\n\r]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
   const out = [["Submitted", ...(pay ? ["Payment", "Amount", "Paid at"] : []), ...cols.map(c => c.label)].map(cell).join(",")];
   for (const r of rows)
-    out.push([when(r.created_at), ...(pay ? [r.status, money(r.amount_cents), when(r.paid_at)] : []), ...cols.map(c => r.data[c.name])].map(cell).join(","));
+    out.push([when(r.created_at), ...(pay ? [r.status, money(r.amount_cents), when(r.paid_at)] : []), ...cols.map(c => { const fp = c.file && fileParts(r.data[c.name]); return fp ? origin + fileUrl(fp[0]) : r.data[c.name]; })].map(cell).join(","));
   return "﻿" + out.join("\r\n") + "\r\n"; // BOM so Excel reads accents correctly
 }
 
@@ -125,9 +130,15 @@ ${users.map(u => `<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(R
 <label>Access <select name="role">${Object.entries(ROLES).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("")}</select></label>
 <button class="btn btn-cta">Add and make a password</button></form>`, who);
 }
-function paymentsPage(env, settings, report, who, notice = "") {
+function paymentsPage(env, settings, report, who, notice = "", live = false) {
   const fee = settings?.fee || DEFAULT_FEE;
+  const card = settings?.card || DEFAULT_CARD_FEE;
   return page("Payments", `<h1>Payments</h1>${notice}
+<form class="admin-panel golive" method="post" action="/admin/payments/golive"><h2 class="admin-h2">Online forms are ${live ? `<span class="pill ok">ON</span>` : `<span class="pill wait">OFF</span>`}</h2>
+${live ? `<p>The public can see and submit the published BFA App forms and the website forms.</p><input type="hidden" name="on" value="0"><button class="btn btn-light" onclick="return confirm('Take all online forms off for the public?')">Turn online forms off</button>`
+  : `<p>Only signed-in admins (you and Tyler) can see the forms, with a "Preview" banner, so you can test them. Everyone else sees "Online forms are coming soon".</p>
+${env.STRIPE_SECRET_KEY ? `<input type="hidden" name="on" value="1"><button class="btn btn-cta" onclick="return confirm('Open all published online forms to the public?')">Turn online forms on</button>` : `<p class="admin-msg">Connect Stripe first (add STRIPE_SECRET_KEY in Cloudflare). Forms can't go on until then.</p>`}`}
+</form>
 <ul class="admin-status">
 <li>Stripe: ${env.STRIPE_SECRET_KEY ? `<span class="pill ok">Connected</span>` : `<span class="pill wait">Not connected yet</span> Forms still save; the office collects payment.`}</li>
 <li>Stripe webhook: ${env.STRIPE_WEBHOOK_SECRET ? `<span class="pill ok">On</span>` : `<span class="pill wait">Off</span> (optional)`}</li>
@@ -137,10 +148,10 @@ function paymentsPage(env, settings, report, who, notice = "") {
 <label>Name at checkout <input name="label" value="${esc(fee.label)}" required></label>
 <label>Flat amount ($) <input name="fixed" type="number" step="0.01" min="0" value="${(fee.fixed_cents / 100).toFixed(2)}"></label>
 <label>Plus percent (%) <input name="percent" type="number" step="0.01" min="0" max="20" value="${fee.percent}"></label>
-<h3 class="admin-h2">Card / convenience fee (optional)</h3>
-<p>A percent of the entry fees added as a separate line, kept by BFA (for example to cover card costs). Leave at 0 for none.</p>
-<label>Name at checkout <input name="card_label" value="${esc(settings?.card?.label || "Convenience fee")}"></label>
-<label>Percent (%) <input name="card_percent" type="number" step="0.01" min="0" max="10" value="${settings?.card?.percent || 0}"></label>
+<h3 class="admin-h2">Convenience fee (credit card costs)</h3>
+<p>A percent of the entry fees added as a separate line, kept by BFA to cover card fees (5% like JotForm). Set 0 for none.</p>
+<label>Name at checkout <input name="card_label" value="${esc(card.label)}"></label>
+<label>Percent (%) <input name="card_percent" type="number" step="0.01" min="0" max="10" value="${card.percent}"></label>
 <button class="btn btn-cta">Save fees</button></form>
 <h2 class="admin-h2">Processing fees collected</h2>
 <p class="admin-sub">Paid form submissions by month (all forms) and the processing fees in them. Use this to pay out the processing fees.</p>
@@ -151,7 +162,7 @@ ${report.map(r => `<tr><td>${esc(r.month || "")}</td><td>${r.uses}</td><td>${mon
 async function ownerPages(req, env, path, who) {
   const s = store(env);
   if (path === "/admin/people/") return html(peoplePage(await s.users(), who));
-  if (path === "/admin/payments/") return html(paymentsPage(env, await s.getSetting("payments"), await s.feeReport(), who));
+  if (path === "/admin/payments/") return html(paymentsPage(env, await s.getSetting("payments"), await s.feeReport(), who, "", await formsLive(env)));
   if (req.method !== "POST") return null;
   const fd = await req.formData();
   if (path === "/admin/people/add" || path === "/admin/people/reset") {
@@ -168,13 +179,18 @@ async function ownerPages(req, env, path, who) {
 <p class="small">Copy this password now and send it to them. It isn't shown again (you can always make a new one).</p></div>`));
   }
   if (path === "/admin/people/remove") { await s.removeUser(String(fd.get("email") || "")); return redirect("/admin/people/"); }
+  if (path === "/admin/payments/golive") {
+    const on = fd.get("on") === "1" && !!env.STRIPE_SECRET_KEY;
+    await s.setSetting("forms_live", on);
+    return html(paymentsPage(env, await s.getSetting("payments"), await s.feeReport(), who, `<p class="admin-ok">Online forms are now ${on ? "ON for everyone" : "OFF (admins only)"}.</p>`, on));
+  }
   if (path === "/admin/payments/fee") {
     const fixed = Math.max(0, Math.min(1000, Number(fd.get("fixed")) || 0)), percent = Math.max(0, Math.min(20, Number(fd.get("percent")) || 0));
     const fee = { label: String(fd.get("label") || "Processing fee").slice(0, 80), fixed_cents: Math.round(fixed * 100), percent };
     const card = { label: String(fd.get("card_label") || "Convenience fee").slice(0, 80), percent: Math.max(0, Math.min(10, Number(fd.get("card_percent")) || 0)) };
     const next = { ...(await s.getSetting("payments") || {}), fee, card };
     await s.setSetting("payments", next);
-    return html(paymentsPage(env, next, await s.feeReport(), who, `<p class="admin-ok">Fees saved.</p>`));
+    return html(paymentsPage(env, next, await s.feeReport(), who, `<p class="admin-ok">Fees saved.</p>`, await formsLive(env)));
   }
   return null;
 }
@@ -195,6 +211,14 @@ export async function admin(req, env, path) {
   if (!who) return html(loginPage(), path === "/admin/" ? 200 : 401);
   if (req.method === "POST" && !sameOrigin(req)) return html("Forbidden", 403);
   if (path === "/admin/logout" && req.method === "POST") return redirect("/admin/", { "Set-Cookie": signOutCookie });
+  if (path.startsWith("/admin/files/") && env.UPLOADS) {
+    const key = path.slice("/admin/files/".length).split("/").map(decodeURIComponent).join("/");
+    const obj = key && await env.UPLOADS.get(key);
+    if (!obj) return html(page("Not found", "<h1>File not found</h1>", who), 404);
+    const name = obj.customMetadata?.name || key.split("/").pop();
+    return new Response(obj.body, { headers: { "Content-Type": obj.httpMetadata?.contentType || "application/octet-stream",
+      "Content-Disposition": `inline; filename="${name.replace(/["\\\r\n]/g, "_")}"`, "X-Content-Type-Options": "nosniff", ...NOINDEX } });
+  }
   if (path === "/admin/") return html(homePage(await adminForms(env, req), await store(env).counts(), who));
   if (path.startsWith("/admin/build/")) {
     const r = await builder(req, env, path, who);
@@ -217,7 +241,7 @@ export async function admin(req, env, path) {
   }
   const rows = await store(env).list(form.id);
   if (m[2] === ".csv")
-    return new Response(csv(form, rows), { headers: { "Content-Type": "text/csv; charset=utf-8",
+    return new Response(csv(form, rows, new URL(req.url).origin), { headers: { "Content-Type": "text/csv; charset=utf-8",
       "Content-Disposition": `attachment; filename="${form.id}-${new Date().toISOString().slice(0, 10)}.csv"`, ...NOINDEX } });
   return html(tablePage(form, rows, who));
 }

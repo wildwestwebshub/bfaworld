@@ -8,12 +8,15 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*", "/admin", "/admin/*", "/app", "/app/*"]
+    // Website forms' pages (data/forms/*.yaml urls) also go through the Worker, for the go-live switch.
+    "run_worker_first": ["/api/*", "/admin", "/admin/*", "/app", "/app/*", "/membership-application", "/membership-application/*"]
   },
   // Member form submissions are kept in this Durable Object's own SQLite database.
   "durable_objects": {
     "bindings": [{ "name": "MEMBERS", "class_name": "MemberStore" }]
   },
+  // Files people upload on forms (horse papers, contracts). Only admins can open them (/admin/files/...).
+  "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "bfaworld-uploads" }],
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["MemberStore"] }],
   "vars": {
     // Admin sign-in password, stored only as a salted PBKDF2 hash (never the password itself).
