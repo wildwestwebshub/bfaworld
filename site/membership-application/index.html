@@ -201,7 +201,7 @@
     <script>
     (function(){var q=new URLSearchParams(location.search),m=q.get('missing'),e=document.getElementById('form-error');if(m){e.textContent='Please fill in: '+m;e.hidden=false;}if(q.get('payment')==='cancelled'){e.textContent='Payment was cancelled, so your form was not finished. Please submit it again to pay.';e.hidden=false;}
     var f=document.getElementById('form');
-var P={"currency": "usd", "fee": {"fixed_cents": 0, "label": "Processing fee", "percent": 0.0}, "items": [{"cents": 12500, "label": "2027 BFA Membership (first member of household)", "per_filled": null}, {"cents": 2500, "label": "Additional family member", "per_filled": ["spouse_first_name", "child1_first_name", "child2_first_name"]}]};
+var P={"currency": "usd", "fee": {"fixed_cents": 700, "label": "Processing fee", "percent": 0.0}, "items": [{"cents": 12500, "label": "2027 BFA Membership (first member of household)", "per_filled": null}, {"cents": 2500, "label": "Additional family member", "per_filled": ["spouse_first_name", "child1_first_name", "child2_first_name"]}]};
     function money(c){return '$'+(c/100).toFixed(2)}
     function calc(){var lines=[],sub=0;P.items.forEach(function(i){var n=1;if(i.per_filled){n=i.per_filled.filter(function(k){var e=f.elements[k];return e&&e.value.trim()}).length}
       if(n>0){lines.push([i.label+(n>1?' × '+n:''),i.cents*n]);sub+=i.cents*n}});

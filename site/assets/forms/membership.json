@@ -24,7 +24,7 @@
   "fee": {
    "label": "Processing fee",
    "percent": 0.0,
-   "fixed_cents": 0
+   "fixed_cents": 700
   }
  },
  "fields": [

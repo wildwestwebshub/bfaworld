@@ -16,8 +16,8 @@ payment:
   items:
     - {label: 2027 BFA Membership (first member of household), amount: 125}
     - {label: Additional family member, amount: 25, per_filled: [spouse_first_name, child1_first_name, child2_first_name]}
-  # Processing fee added on top of every payment. Set by Kate.
-  processing_fee: {label: Processing fee, percent: 0, fixed: 0}
+  # Processing fee added on top of every payment: flat $7 per form (Kate, 2026-12-15). Goes to BFA's Stripe like the rest.
+  processing_fee: {label: Processing fee, percent: 0, fixed: 7}
 thanks_title: Application received
 thanks_text: |
   Thank you! Your 2027 BFA membership application has been received.
