@@ -7,7 +7,7 @@
 - When an approved event is over, change its category to `past-events`.
 - World Championship results: `data/results.yaml` (one entry per year, sections of PDF links). Each new year: update `wc:` in `data/site.yaml`.
 - Sponsors: `data/sponsors.yaml` (`title: true` shows the logo on the home page).
-- Standings come from https://bfa-standings.pages.dev (another Cloudflare project). Don't copy standings data here.
+- Standings live at bfaworld.com/standings but are served by the separate Worker `bfa-standings` (repo wildwestwebshub/bfa-standings) through a Cloudflare route. This site only provides the frame: `templates/standings.html` must keep `<div id="standings-app">`, which that Worker fills. Don't copy standings data here, and don't add pages under /standings/.
 - Contact is plain email and phone links (no form).
 - Brand colors and fonts are the CSS variables at the top of `site/assets/site.css`.
 - Hosting: Cloudflare Workers static assets via `wrangler.jsonc`, connected to this GitHub repo. Never deploy by zip or drag-and-drop.

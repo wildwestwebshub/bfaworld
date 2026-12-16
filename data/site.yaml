@@ -4,7 +4,11 @@ tagline: World Champions Start Here
 founded: 1986
 logo: /images/2026/01/26BFALOGOwithtext.png
 logo_alt: /images/2023/01/bfalogo_turquoise.png
-standings_url: https://bfa-standings.pages.dev
+# Standings live inside this site at /standings (served by the separate "bfa-standings" Worker through a
+# Cloudflare route, repo wildwestwebshub/bfa-standings). This site only provides the page frame.
+standings_url: /standings
+# Until bfaworld.com is routed, the frame page links here so people can still reach the standings.
+standings_preview_url: https://bfa-standings.wildwestwebs-d79.workers.dev/standings/
 contact:
   name: Cindy Arnold, Secretary
   address: [106715 S 4540 Rd, "Vian, Oklahoma 74962"]
