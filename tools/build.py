@@ -420,6 +420,6 @@ for url, lastmod in sorted(pages_out):
     sm.append(f"  <url><loc>{site['base_url']}{url}</loc><lastmod>{lastmod or today}</lastmod></url>")
 sm.append("</urlset>")
 (SITE / "sitemap.xml").write_text("\n".join(sm) + "\n")
-(SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site['base_url']}/sitemap.xml\n")
+(SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /standings/admin\nDisallow: /standings/api/\nSitemap: {site['base_url']}/sitemap.xml\n")
 
 print(f"Built {len(pages_out)} pages ({len(posts)} posts) into {SITE}")

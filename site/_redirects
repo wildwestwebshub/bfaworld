@@ -1,7 +1,7 @@
 # Old WordPress addresses -> new ones. Static redirects: one per line, max 2,000.
 /results/                    /standings/    301
-/horses/                     https://bfa-standings.pages.dev/#horses    301
-/horse-results/              https://bfa-standings.pages.dev/#horses    301
+/horses/                     /standings/#horses    301
+/horse-results/              /standings/#horses    301
 /home/                       /    301
 /bfa-home/                   /    301
 /category/news/              /news/    301
@@ -13,12 +13,12 @@
 /wp-admin                    /    301
 /wp-login.php                /    301
 /bfa-history/                /history/    301
-/results/results-archive-2018/   https://bfa-standings.pages.dev/#archives    301
-/results/results-archive-2019/   https://bfa-standings.pages.dev/#archives    301
-/results/results-archive-2020/   https://bfa-standings.pages.dev/#archives    301
-/results/results-archive-2021/   https://bfa-standings.pages.dev/#archives    301
-/results/results-archive-2022/   https://bfa-standings.pages.dev/#archives    301
-/results/results-archive-2023/   https://bfa-standings.pages.dev/#archives    301
+/results/results-archive-2018/   /standings/#archives    301
+/results/results-archive-2019/   /standings/#archives    301
+/results/results-archive-2020/   /standings/#archives    301
+/results/results-archive-2021/   /standings/#archives    301
+/results/results-archive-2022/   /standings/#archives    301
+/results/results-archive-2023/   /standings/#archives    301
 /wp-content/uploads/2023/01/5-Year-Old-Futurity-Champion-scaled.jpg  /images/2023/01/5-Year-Old-Futurity-Champion-scaled.jpg  301
 /wp-content/uploads/2023/01/5-Year-Old-Futurity-Champion.jpg  /images/2023/01/5-Year-Old-Futurity-Champion.jpg  301
 /wp-content/uploads/2023/01/Dale-Youree-Plaque-scaled.jpg  /images/2023/01/Dale-Youree-Plaque-scaled.jpg  301
