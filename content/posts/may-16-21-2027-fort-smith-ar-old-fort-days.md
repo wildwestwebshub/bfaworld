@@ -81,7 +81,7 @@ BFA Approved. Open to 5, 6 and 7 year old horses that were paid in full to eithe
 | April 1, 2027 | $100 | must be in the office by April 1 |
 | **Total entry fees** | **$685** | |
 
-Total includes office fee, 2 exhibitions and BFA fee. Total fees after 4/1/27 are $1,185.
+Total includes office fee, 2 exhibitions and BFA fee.
 
 ## Sidepots
 
