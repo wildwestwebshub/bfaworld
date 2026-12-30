@@ -20,7 +20,7 @@ event_logo_alt: "Old Fort Days Futurity & Super Derby 50th Anniversary logo, 197
 added: "$40,000+ added 4 Year Old Futurity · $20,000 added 5 Year Old Futurity · $12,000+ added Super Derby"
 ---
 
-**May 16–21, 2027**, at Kay Rodgers Park, 4400 Midland Blvd, Fort Smith, AR.
+**May 16–21, 2027**, at Kay Rodgers Park, 4400 Midland Blvd, Fort Smith, AR. All events are BFA Approved.
 
 For updates and online entries, see the Old Fort Days Futurity & Super Derby page on Facebook or [www.kayrodgerspark.com](https://www.kayrodgerspark.com).
 
@@ -45,7 +45,7 @@ Total includes office fee, 2 exhibitions and BFA fee. Total fee after 3/10/27 is
 
 ## 5 Year Old: Barrel Futurity
 
-Open to 2022 foals that have not competed prior to 11/15/26.
+BFA Approved. Open to 2022 foals that have not competed prior to 11/15/26.
 
 - $20,000 added money
 - Minimum of 20 fastest times from Trials + 5 from Consolation advance to Finals (2D full second split Trials)
@@ -94,5 +94,3 @@ Total includes office fee, 2 exhibitions and BFA fee. Total fees after 4/1/27 ar
 - Entry fees do **not** include stall fees. Stall fees are due by March 15, and stalls are assigned by postmark
 
 ## Flyers
-
-Tap a flyer to see it full size.
