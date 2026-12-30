@@ -227,6 +227,10 @@ h3{font-size:1.25rem}
 .jump a{padding:8px 15px;border:1px solid var(--black);border-radius:30px;text-decoration:none;font:500 .9rem var(--head);letter-spacing:.05em;text-transform:uppercase;background:var(--black);color:var(--gold-lt)}
 .jump a:hover{background:transparent;color:var(--black)}
 .post-images{margin-top:28px}
+.gallery.flyers{align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(220px,46%),1fr))}
+.gallery.flyers a{background:#fff;text-decoration:none}
+.gallery.flyers img{aspect-ratio:auto;height:auto;object-fit:contain}
+.enlarge{display:block;padding:9px 6px;text-align:center;font:600 .85rem var(--head);letter-spacing:.05em;color:#fff;background:#0b1a3e}
 
 /* ---------- news list ---------- */
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
@@ -417,7 +421,7 @@ h3{font-size:1.25rem}
 .cta-card,.standings-cta,.info-card{background:#06102e url(/assets/img/cosmic.jpg) center/cover;border-color:var(--blue)}
 .gallery figcaption{color:var(--ink)}
 .lightbox figcaption{color:var(--ice)}
-.lightbox button{color:var(--ice)}
+.lightbox button{color:var(--ice);background:rgba(6,10,28,.78);border-radius:8px;font-size:2.2rem;line-height:1;padding:6px 13px}
 .tm{font:700 1.2rem var(--head);letter-spacing:.08em;text-transform:uppercase;text-align:center;margin:2em 0}
 /* results class headers: steel panel, chrome + ice lettering (like the official results graphics) */
 .result-block{border-top:0;padding:0;overflow:hidden;border:1px solid #c5cfdd}
