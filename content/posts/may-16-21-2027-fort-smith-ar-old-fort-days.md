@@ -15,6 +15,8 @@ event_start: "2027-05-16"
 event_end: "2027-05-21"
 venue: "Kay Rodgers Park"
 location: "Fort Smith, AR"
+event_logo: "/images/2026/12/2027-old-fort-days-50th-anniversary-logo.png"
+event_logo_alt: "Old Fort Days Futurity & Super Derby 50th Anniversary logo, 1978–2027"
 added: "$40,000+ added Futurity · $20,000 added 5 Year Old Futurity · $12,000+ added Super Derby"
 ---
 
