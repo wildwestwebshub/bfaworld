@@ -17,21 +17,14 @@ venue: "Kay Rodgers Park"
 location: "Fort Smith, AR"
 event_logo: "/images/2026/12/2027-old-fort-days-50th-anniversary-logo.png"
 event_logo_alt: "Old Fort Days Futurity & Super Derby 50th Anniversary logo, 1978–2027"
-added: "$40,000+ added Futurity · $20,000 added 5 Year Old Futurity · $12,000+ added Super Derby"
+added: "$40,000+ added 4 Year Old Futurity · $20,000 added 5 Year Old Futurity · $12,000+ added Super Derby"
 ---
 
 **May 16–21, 2027**, at Kay Rodgers Park, 4400 Midland Blvd, Fort Smith, AR.
 
 For updates and online entries, see the Old Fort Days Futurity & Super Derby page on Facebook or [www.kayrodgerspark.com](https://www.kayrodgerspark.com).
 
-## All three events
-
-- $5,000 added Amateur Finals, $100 entry fee
-- $2,500 added Rookie Sidepot, $100 entry fee
-- All entry fees must be in the office by April 1, 2027
-- Entry fees do **not** include stall fees. Stall fees are due by March 15, and stalls are assigned by postmark
-
-## World's Richest Barrel Futurity
+## 4 Year Old: World's Richest Barrel Futurity
 
 BFA Approved. Open **only** to foals of 2023 or later that have not competed before 11/15/26.
 
@@ -50,7 +43,7 @@ BFA Approved. Open **only** to foals of 2023 or later that have not competed bef
 
 Total includes office fee, 2 exhibitions and BFA fee. Total fee after 3/10/27 is $1,295.
 
-## 5 Year Old Barrel Futurity
+## 5 Year Old: Barrel Futurity
 
 Open to 2022 foals that have not competed prior to 11/15/26.
 
@@ -89,6 +82,16 @@ BFA Approved. Open to 5, 6 and 7 year old horses that were paid in full to eithe
 | **Total entry fees** | **$685** | |
 
 Total includes office fee, 2 exhibitions and BFA fee. Total fees after 4/1/27 are $1,185.
+
+## Sidepots
+
+- $5,000 added Amateur Finals, $100 entry fee
+- $2,500 added Rookie Sidepot, $100 entry fee
+
+## Entry and stall fees
+
+- All entry fees must be in the office by April 1, 2027
+- Entry fees do **not** include stall fees. Stall fees are due by March 15, and stalls are assigned by postmark
 
 ## Flyers
 
