@@ -542,6 +542,7 @@ h3{font-size:1.25rem}
 @media (max-width:600px){
   body{font-size:16px}
   .tiles,.tiles-wc{grid-template-columns:1fr 1fr;gap:10px;margin-top:-36px}
+  .tiles:not(.tiles-wc){margin-bottom:40px}
   .tile{padding:16px 12px}.tile span{display:none}
   .hero{min-height:560px}
   .hero::after{background:linear-gradient(0deg,rgba(5,6,14,.95) 0%,rgba(5,6,14,.55) 60%,rgba(5,6,14,.25) 100%)}
