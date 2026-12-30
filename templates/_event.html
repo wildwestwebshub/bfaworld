@@ -1,6 +1,7 @@
 <a class="event-tab" href="{{ p.url }}">
   <span class="ev-date"><span class="ev-m">{{ p.event_month }}</span><span class="ev-d">{{ p.event_days }}</span><span class="ev-y">{{ p.event_year }}</span></span>
   <span class="ev-body">
+    {% if p.event_logo %}<img class="ev-logo" src="{{ p.event_logo }}" alt="{{ p.event_logo_alt or "" }}" loading="lazy">{% endif %}
     <strong>{{ p.event_name or p.title }}</strong>
     <span class="ev-loc">{% if p.venue %}{{ p.venue }} · {% endif %}{{ p.location }}</span>
     {% if p.added %}<span class="ev-added">{{ p.added }}</span>{% endif %}
