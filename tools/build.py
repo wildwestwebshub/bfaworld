@@ -162,6 +162,7 @@ NAV = [
         {"label": "Draws", "url": "/news/bfa-2026-draw/"},
         {"label": "2026 results", "url": "/2026-bfawc-results/"},
         {"label": "Forms & membership", "url": "/forms/"},
+        {"label": "Rules", "url": "/rules/"},
         {"label": "FAQ", "url": "/bfa-f-a-qs/"},
     ]},
     {"label": "Standings", "url": "/standings/", "children": [
@@ -193,12 +194,12 @@ NAV = [
 QUICK = [
     ("BFA Home", "/"), ("Finals Schedule", "/finals-schedule/"), ("Draws", "/news/bfa-2026-draw/"),
     ("Results BFAWC 2026", "/2026-bfawc-results/"), ("Forms", "/forms/"), ("Approved Shows", "/shows/"),
-    ("Current Standings", "/standings/"), ("Rules", "/rules/"), ("BFA Sponsors", "/bfa-sponsors/"),
+    ("Current Standings", "/standings/"), ("Rules", "/rules/"), ("FAQ", "/bfa-f-a-qs/"), ("BFA Sponsors", "/bfa-sponsors/"),
     ("Results Archives", "/results-archives/"), ("Officers & Directors", "/officers-directors/"),
 ]
 
 HOME_TILES = [
-    {"label": "Forms", "url": "/forms/", "icon": "forms", "text": "2027 forms coming soon; membership"},
+    {"label": "Forms", "url": "/forms/", "icon": "forms", "text": "2027 4 Year Old entry form; membership"},
     {"label": "Standings", "url": "/standings/", "icon": "standings", "text": "Current standings and horses"},
     {"label": "2026 results", "url": "/2026-bfawc-results/", "icon": "results", "text": "World Championship results"},
     {"label": "Draws", "url": "/news/bfa-2026-draw/", "icon": "draw", "text": "2027 draws: to be announced"},
@@ -210,7 +211,7 @@ WC_TILES = [
     {"label": "Schedule", "url": "/finals-schedule/", "icon": "schedule", "text": "2027 schedule: to be announced"},
     {"label": "Draws", "url": "/news/bfa-2026-draw/", "icon": "draw", "text": "2027 draws: to be announced"},
     {"label": "Results", "url": "/2026-bfawc-results/", "icon": "results", "text": "2026 results by class"},
-    {"label": "Forms", "url": "/forms/", "icon": "forms", "text": "2027 forms coming soon"},
+    {"label": "Forms", "url": "/forms/", "icon": "forms", "text": "2027 4 Year Old entry form"},
     {"label": "BFA App", "url": site["apps"]["bfa_app"], "icon": "app", "text": "Entries and payments"},
     {"label": "Webcast", "url": "#webcast", "icon": "video", "text": "Watch on Rumble"},
 ]

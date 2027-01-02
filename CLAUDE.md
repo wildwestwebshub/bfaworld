@@ -4,6 +4,7 @@
 - Keep BFA's own wording. Don't invent results, dates, prices or rules. If something is unclear, ask Kate.
 - Keep URLs the same as the old WordPress site (each post's `url:` header). Add a line to the redirects list in `tools/build.py` if a URL must change.
 - New post: add `content/posts/<slug>.md` with `title`, `date` (YYYY-MM-DD), `category` (`news`, `approved-events` or `past-events`), `url` (`/news/<slug>/` for news), and optional `images:` list. Images go under `site/images/YYYY/MM/`, PDFs under `site/documents/YYYY/MM/`. Resize photos to max 2000 px long edge (keep files well under 25 MB).
+- `/rules/` (`content/pages/rules.md`) is permanent: it stays up all year and is updated from each new World Championship brochure. Keep the FAQ (`content/pages/bfa-f-a-qs.md`) in step with it and the Rulebook.
 - Event logo (optional): set `event_logo:` and `event_logo_alt:` in the post header. It shows on the event page and its tile. Use a transparent PNG (tiles are dark).
 - When an approved event is over, change its category to `past-events`.
 - World Championship results: `data/results.yaml` (one entry per year, sections of PDF links). Each new year: update `wc:` in `data/site.yaml`.

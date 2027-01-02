@@ -202,7 +202,7 @@ h3{font-size:1.25rem}
 .with-aside .prose{max-width:none}
 .prose>*:first-child{margin-top:0}
 .prose h2{font-size:1.7rem;padding-bottom:8px;border-bottom:2px solid transparent;border-image:var(--foil) 1}
-.prose table{width:100%;border-collapse:collapse;font-size:.93rem;margin:1em 0 2em;display:block;overflow-x:auto;background:#ffffff}
+.prose table{width:fit-content;max-width:100%;border-collapse:collapse;font-size:.93rem;margin:1em 0 2em;display:block;overflow-x:auto;background:#ffffff}
 .prose th,.prose td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 .prose th{background:var(--black);color:var(--gold);font-family:var(--head);font-weight:500;letter-spacing:.05em;white-space:nowrap}
 .prose details{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:6px;margin:0 0 10px;padding:0 18px;background:#ffffff}
@@ -574,3 +574,4 @@ h3{font-size:1.25rem}
 .photog-card strong{font:700 clamp(1.4rem,3vw,2rem)/1.1 var(--head);text-transform:uppercase;letter-spacing:.04em;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
 .pc-sub{color:#cfe0f5;font-size:.95rem}
 .gallery-group + .photog-card,.section > .photog-card:last-of-type{margin-top:40px}
+html{scroll-padding-top:120px}
